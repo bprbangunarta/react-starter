@@ -1,8 +1,9 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { ConfirmDialog, DialogBody, DialogFooter, Modal } from '@/components/ui/dialog';
+import { DropdownContent, DropdownItem, DropdownMenu, DropdownTrigger } from '@/components/ui/dropdown';
 
 describe('ConfirmDialog', () => {
     it('puts the title in the header and the message in the body, with the buttons in the footer', () => {
@@ -143,5 +144,44 @@ describe('Modal width', () => {
         );
 
         expect(screen.getByRole('dialog')).toHaveClass(expected);
+    });
+});
+
+describe('focus after a menu item opens a dialog', () => {
+    it('goes back to the menu button, not to the vanished item', async () => {
+        const user = userEvent.setup();
+
+        function Host() {
+            const [open, setOpen] = useState(false);
+
+            return (
+                <>
+                    <DropdownMenu>
+                        <DropdownTrigger asChild>
+                            <button type="button">Aksi</button>
+                        </DropdownTrigger>
+                        <DropdownContent>
+                            <DropdownItem onSelect={() => setOpen(true)}>Ubah nama</DropdownItem>
+                        </DropdownContent>
+                    </DropdownMenu>
+                    <Modal open={open} onOpenChange={setOpen} title="Ubah nama">
+                        <DialogBody>isi</DialogBody>
+                    </Modal>
+                </>
+            );
+        }
+
+        render(<Host />);
+        const trigger = screen.getByRole('button', { name: 'Aksi' });
+        // By keyboard, the way a keyboard user does it: the trigger has focus, the first item takes it, Enter picks it.
+        trigger.focus();
+        await user.keyboard('{Enter}');
+        await screen.findByRole('menuitem', { name: 'Ubah nama' });
+        await user.keyboard('{Enter}');
+        expect(await screen.findByRole('dialog', { name: 'Ubah nama' })).toBeInTheDocument();
+
+        await user.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        expect(trigger).toHaveFocus();
     });
 });

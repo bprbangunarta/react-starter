@@ -23,6 +23,8 @@ Konsep halaman error diganti mengikuti proyek `arsip`.
 ### Diperbaiki
 
 - Halaman error statis selalu tampil gelap karena nilai token gelap menimpa yang terang; sekarang terang secara bawaan dan gelap hanya saat sistem memintanya (dijaga tes).
+- Halaman error statis (dan pratinjaunya di UI Guideline) kini mengikuti tema yang sedang dipakai di aplikasi, bukan hanya tema sistem: `/theme-init.js` menerapkan pilihan Terang atau Gelap yang tersimpan sebelum halaman tergambar.
+- Dialog yang dibuka dari item menu (mis. Ubah nama di File Manage) kadang tidak mengembalikan fokus papan ketik ke tombol menu saat ditutup; fokus kini kembali ke tombol itu (tes unit dan e2e).
 
 ## [1.0.1] - 2026-11-13
 

@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
@@ -108,4 +109,15 @@ test('the 500 screen shows a reference code to copy, and never the error text', 
     await expect(page.getByText(/^ERR-\d{8}-\d{6}-[0-9A-Z]{4}$/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Salin kode referensi' })).toBeVisible();
     await expect(page.getByRole('alert')).not.toContainText('Contoh galat');
+});
+
+test('a static error page follows the theme chosen in the app, not only the system one', async ({ page }) => {
+    // The static pages are served by the web server in production; here the file is handed to the browser at an address of the app.
+    await page.route('**/static-error', (route) => route.fulfill({ contentType: 'text/html', body: readFileSync('error-pages/503.html', 'utf8') }));
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+    await page.goto('/static-error');
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'oklch(0.17 0.012 265)');
 });

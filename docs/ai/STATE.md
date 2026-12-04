@@ -26,7 +26,7 @@ Menemukan dua bug nyata: `Combobox` tanpa kolom cari tidak bisa dioperasikan den
 
 Halaman error mengikuti konsep proyek `arsip` (`/Users/Bananay/Claude/bprbangunarta/arsip`, komponen `StatusScreen`, `ErrorScreen`, `NotFoundScreen`): ikon, kode besar, judul kata, kode referensi untuk galat, varian standalone dan embedded, tanpa ilustrasi.
 Dibuat: `status-screen.tsx`, `reference-code.tsx`, `error-screen.tsx`, `lib/reference.ts`, blok `status` di `index.css` (disalin halaman statis), `ErrorBoundary` embedded di `AppLayout`. Ilustrasi error dihapus (tinggal 3 untuk layar tamu).
-Menemukan bug lama: halaman error statis selalu gelap (token gelap menimpa terang); diperbaiki dan dijaga tes.
+Menemukan bug lama: halaman error statis selalu gelap (token gelap menimpa terang); diperbaiki dan dijaga tes. Halaman statis dan pratinjaunya di UI Guideline kini mengikuti tema yang dipakai di aplikasi (`/theme-init.js`, `data-theme`), tidak hanya tema sistem. Fokus setelah dialog dari item menu diperbaiki (`useRestoreFocus`).
 
 ## Tema gelap, lisensi, rilis ulang (2026-11-13)
 

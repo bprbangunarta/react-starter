@@ -24,6 +24,7 @@ import { Alert, Badge, Card, CardBody, CardFooter, CardHeader, EmptyState, Error
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tip } from '@/components/ui/tooltip';
 import { APP_NAME } from '@/lib/brand';
+import { useTheme } from '@/lib/theme';
 import { useTitle } from '@/lib/title';
 import { InputExamples } from '@/pages/ui-guideline/inputs';
 import { Section, SubTitle } from '@/pages/ui-guideline/parts';
@@ -122,6 +123,7 @@ const CHART_BARS = [
 /** A living reference of every shared component and token. Compare any new screen against it. */
 export default function UiGuideline() {
     useTitle('UI Guideline');
+    const { resolved: theme } = useTheme();
     const [modal, setModal] = useState(false);
     const [confirm, setConfirm] = useState(false);
     const [drawer, setDrawer] = useState(false);
@@ -451,7 +453,8 @@ export default function UiGuideline() {
                                 <iframe
                                     title={`Halaman error ${p.code}`}
                                     sandbox=""
-                                    srcDoc={p.html}
+                                    // The sandboxed frame cannot read the saved choice, so it is given the theme in use.
+                                    srcDoc={p.html.replace('<html lang="id">', `<html lang="id" data-theme="${theme}">`)}
                                     className="h-[420px] w-full rounded-md border border-line bg-white"
                                 />
                             </TabsContent>

@@ -223,7 +223,7 @@ framework saat aplikasi tidak bisa menjawab (pemeliharaan, galat server). Nama, 
 npm run error-pages -- "Nama Aplikasi"
 ```
 
-Isi kata, ikon, dan nadanya satu sumber dengan aplikasi (`src/lib/error-pages.ts`), tata letak dan warnanya dari `src/index.css` (blok `status`); halaman statis mengikuti tema terang atau gelap sistem. Tes memastikan HTML yang tersimpan mutakhir.
+Isi kata, ikon, dan nadanya satu sumber dengan aplikasi (`src/lib/error-pages.ts`), tata letak dan warnanya dari `src/index.css` (blok `status`); halaman statis mengikuti tema terang atau gelap yang dipilih di aplikasi (`/theme-init.js`, berkas milik aplikasi sendiri yang diizinkan CSP), atau tema sistem bila belum memilih. Tes memastikan HTML yang tersimpan mutakhir.
 
 Di dalam aplikasi ada dua bentuk (`variant`): **standalone** memenuhi jendela, di luar kerangka (404 dari `not-found.tsx`, respons 503 lewat `MaintenanceGate`, galat yang menjatuhkan seluruh aplikasi), dan **embedded** tetap di dalam kerangka dengan sidebar dan header (galat render sebuah halaman, ditangkap `ErrorBoundary` di `AppLayout`; pindah halaman membersihkannya). Galat render memakai `ErrorScreen`: pesan galat asli tidak pernah tampil, pengunjung hanya melihat **kode referensi** (`ERR-20261204-165116-Z03Q`) yang bisa disalin untuk dikirim ke dukungan; kode yang sama ikut ke `reportError` bersama galatnya supaya laporan bisa dicocokkan dengan log. Detail teknis hanya tampil saat pengembangan. Tombol Kembali di 404 kembali ke halaman asal, atau ke beranda bila alamat dibuka langsung.
 

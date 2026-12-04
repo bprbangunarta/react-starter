@@ -30,9 +30,11 @@ describe('static error pages (error-pages/*.html)', () => {
     });
 
     it.each(pages.map((page) => [page.file, page.html] as const))(
-        '%s needs no script and no asset (safe under a strict Content-Security-Policy)',
+        '%s needs no inline script and no asset (safe under a strict Content-Security-Policy)',
         (_file, html) => {
-            expect(html).not.toMatch(/javascript:|<script|<img|<link/i);
+            // The one script is the app's own file that applies the saved light/dark choice.
+            expect(html).not.toMatch(/javascript:|<script(?! src="\/theme-init\.js">)|<img|<link/i);
+            expect(html).toContain('<script src="/theme-init.js"></script>');
             expect(html).toContain('<svg');
             expect(html).toContain('status-screen-icon');
             expect(html).toContain('name="viewport"');
@@ -47,7 +49,8 @@ describe('static error pages (error-pages/*.html)', () => {
         expect(canvas).toBeTruthy();
         expect(root).toContain(`--color-canvas:${canvas}`);
         expect(root.match(/--color-canvas:/g)).toHaveLength(1);
-        expect(html).toContain('@media(prefers-color-scheme:dark){:root{color-scheme:dark;');
+        expect(html).toContain("@media(prefers-color-scheme:dark){:root:not([data-theme='light']){color-scheme:dark;");
+        expect(html).toContain(":root[data-theme='dark']{color-scheme:dark;");
     });
 
     it('escapes an app name typed on the command line', () => {

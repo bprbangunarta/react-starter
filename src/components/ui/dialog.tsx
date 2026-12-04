@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { Dialog as D, AlertDialog as AD } from 'radix-ui';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -8,14 +8,32 @@ import { cn } from '@/lib/utils';
 /**
  * Dialogs opened from state have no Radix Trigger to give focus back to, so keyboard users would land at the top of the page.
  * This remembers the focused element on open and refocuses it on close. Spread the result on the dialog content.
+ * A dialog opened from a menu item must give focus back to the menu's button: the item itself is gone by then, and which element
+ * is focused at that moment depends on timing, so the last focused element outside any menu is remembered as well.
  */
 export function useRestoreFocus(open: boolean) {
     const opener = useRef<HTMLElement | null>(null);
+    const lastOutsideMenu = useRef<HTMLElement | null>(null);
 
-    // A layout effect runs before Radix moves focus, so activeElement is still the opener.
+    useEffect(() => {
+        const track = (event: FocusEvent) => {
+            if (event.target instanceof HTMLElement && !event.target.closest('[role="menu"]')) {
+                lastOutsideMenu.current = event.target;
+            }
+        };
+
+        document.addEventListener('focusin', track);
+
+        return () => document.removeEventListener('focusin', track);
+    }, []);
+
+    // A layout effect runs before Radix moves focus, so activeElement is still the opener (unless it is a menu item, or nothing).
     useLayoutEffect(() => {
         if (open) {
-            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            const active = document.activeElement;
+            const usable = active instanceof HTMLElement && active !== document.body && active.isConnected && !active.closest('[role="menu"]');
+
+            opener.current = usable ? active : lastOutsideMenu.current;
         }
     }, [open]);
 

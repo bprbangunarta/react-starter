@@ -190,7 +190,7 @@ menerapkannya sebelum halaman tergambar (skrip biasa karena CSP hanya mengizinka
 - hanya token (tak ada warna tertulis, tak ada `text-white`/`bg-white` untuk UI; putih murni hanya untuk yang memang harus putih, mis. bingkai kode QR dan pratinjau email);
 - isian solid primary/danger memakai `text-on-primary`; tooltip `bg-ink text-surface`;
 - token baru wajib punya nilai terang **dan** gelap, dan lolos tes kontras kedua tema (`index.contrast.test.ts`: teks 4.5:1, ikon dan grafik 3:1);
-- `npm run rebrand` mengubah primary di kedua tema; halaman error statis mengikuti tema sistem.
+- `npm run rebrand` mengubah primary di kedua tema; halaman error statis mengikuti pilihan tema di aplikasi lewat `/theme-init.js` (satu-satunya skrip di halaman statis), atau tema sistem.
 
 | Elemen | Aturan |
 |---|---|

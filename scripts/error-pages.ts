@@ -6,7 +6,7 @@ import { ERROR_PAGES } from '../src/lib/error-pages';
 /**
  * Static error pages (error-pages/*.html): self-contained HTML for a web server to serve when the app itself cannot (maintenance, 5xx, 401/403/404/419/429).
  * Words and icons come from the app (src/lib/error-pages.ts) and the layout and colours from src/index.css (the status block and the tokens), so a rebrand recolours them.
- * No script, no asset, no javascript: link (a strict CSP blocks it): "Coba lagi" links to the same address.
+ * No inline script, no asset, no javascript: link (a strict CSP blocks them); the only script is the app's own /theme-init.js: "Coba lagi" links to the same address.
  */
 const escapeHtml = (text: string): string =>
     text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] ?? char);
@@ -26,14 +26,16 @@ export function buildErrorPages({ brand, theme, appName }: Source): { file: stri
     // The status screen layout (between markers in index.css), squeezed onto fewer lines.
     const status = (/\/\* status:start \*\/([\s\S]*?)\/\* status:end \*\//.exec(theme)?.[1] ?? '').replace(/\s+/g, ' ').trim();
 
-    // Dark tokens (between markers in index.css): the static pages follow the system theme, there is no script to read a saved choice.
+    // Dark tokens (between markers in index.css). The page follows the system theme, or the choice saved in the app: /theme-init.js
+    // (a file of the app itself, which a strict CSP allows) sets data-theme before the page paints.
     const dark = [...(/\/\* dark:start \*\/([\s\S]*?)\/\* dark:end \*\//.exec(theme)?.[1]?.matchAll(/--color-([a-z0-9-]+): ([^;]+);/g) ?? [])]
         .map((match) => `--color-${match[1]}:${match[2]}`)
         .join(';');
 
     const css = `
 :root{${tokens}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;${dark}}}
+@media(prefers-color-scheme:dark){:root:not([data-theme='light']){color-scheme:dark;${dark}}}
+:root[data-theme='dark']{color-scheme:dark;${dark}}
 *{box-sizing:border-box}
 html{font-size:15px}
 body{margin:0;background:var(--color-canvas);color:var(--color-ink);font-family:'Instrument Sans Variable','Instrument Sans',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -61,6 +63,7 @@ ${status}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>${spec.title} - ${app}</title>
+<script src="/theme-init.js"></script>
 <style>${css}</style>
 </head>
 <body>
