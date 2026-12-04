@@ -69,8 +69,10 @@ test('Audit Logs: the date range calendar is styled and picks a range', async ({
     const cell = await page.getByRole('gridcell').first().boundingBox();
     expect(cell?.width).toBeLessThan(40);
 
-    await page.locator('.rdp-day_button').filter({ hasText: /^3$/ }).click();
-    await page.locator('.rdp-day_button').filter({ hasText: /^9$/ }).click();
+    // The calendar ends today, so take the first and the last day that can still be picked (whatever day it is).
+    const days = page.locator('.rdp-day_button:not([disabled])');
+    await days.first().click();
+    await days.last().click();
     await expect(page.getByRole('button', { name: 'Rentang tanggal', exact: true })).toContainText('–');
 });
 
@@ -97,4 +99,13 @@ test('with no saved choice the page follows a dark system setting', async ({ pag
     await page.goto('/login');
 
     await expect(page.locator('body')).toHaveCSS('background-color', 'oklch(0.17 0.012 265)');
+});
+
+test('the 500 screen shows a reference code to copy, and never the error text', async ({ page }) => {
+    await page.goto('/ui-guideline/errors/500');
+
+    await expect(page.getByRole('heading', { name: 'Terjadi kesalahan' })).toBeVisible();
+    await expect(page.getByText(/^ERR-\d{8}-\d{6}-[0-9A-Z]{4}$/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Salin kode referensi' })).toBeVisible();
+    await expect(page.getByRole('alert')).not.toContainText('Contoh galat');
 });

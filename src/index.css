@@ -298,9 +298,8 @@
 }
 
 /**
- * Illustrations (sign-in and error screens): slow loops. The picture floats a few pixels over its shadow, small marks twinkle, and each drawing
- * has one accent (clock hand, gear, needle, blinking light). The static error pages copy the block between the markers
- * (scripts/error-pages.ts), so keep it free of anything only the app defines.
+ * Illustrations (sign-in screens): slow loops. The picture floats a few pixels over its shadow, small marks twinkle, and each drawing
+ * has one accent (clock hand, blinking signal).
  */
 /* illustrations:start */
 @keyframes ill-float {
@@ -329,51 +328,10 @@
         transform: rotate(360deg);
     }
 }
-@keyframes ill-swing {
-    50% {
-        transform: rotate(14deg);
-    }
-}
-@keyframes ill-sway {
-    50% {
-        transform: rotate(-7deg) translateY(-2px);
-    }
-}
-@keyframes ill-wander {
-    25% {
-        transform: translate(-5px, 3px);
-    }
-    75% {
-        transform: translate(4px, -3px);
-    }
-}
 @keyframes ill-blink {
     45%,
     55% {
         opacity: 0.2;
-    }
-}
-@keyframes ill-flow {
-    to {
-        stroke-dashoffset: -16;
-    }
-}
-@keyframes ill-fill {
-    from {
-        transform: scaleX(0.4);
-    }
-}
-@keyframes ill-shake {
-    0%,
-    90%,
-    100% {
-        transform: rotate(0);
-    }
-    93% {
-        transform: rotate(-4deg);
-    }
-    96% {
-        transform: rotate(4deg);
     }
 }
 .ill-float {
@@ -398,27 +356,8 @@
 .ill-spin-fast {
     animation: ill-spin 60s linear infinite;
 }
-.ill-swing {
-    animation: ill-swing 3.4s ease-in-out infinite;
-}
-.ill-sway {
-    animation: ill-sway 4.2s ease-in-out infinite;
-}
-.ill-wander {
-    animation: ill-wander 6s ease-in-out infinite;
-}
 .ill-blink {
     animation: ill-blink 2.4s ease-in-out infinite;
-}
-.ill-flow {
-    stroke-dasharray: 4 4;
-    animation: ill-flow 1.2s linear infinite;
-}
-.ill-fill {
-    animation: ill-fill 4s ease-in-out infinite alternate;
-}
-.ill-shake {
-    animation: ill-shake 5s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
     [class*='ill-'] {
@@ -426,6 +365,143 @@
     }
 }
 /* illustrations:end */
+
+/*
+ * Status screens (404, 500, maintenance and the like): an icon tile, a large faded status code, the title in words, a way out, and
+ * an optional block below a divider. `standalone` fills the window, `embedded` sits in the content area of the app shell.
+ * The static error pages copy the block between the markers (scripts/error-pages.ts), so it may only use the tokens above.
+ */
+/* status:start */
+.status-screen {
+    --status-tone: var(--color-primary);
+    --status-tone-soft: var(--color-primary-soft);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+.status-screen.is-danger {
+    --status-tone: var(--color-danger);
+    --status-tone-soft: var(--color-danger-soft);
+}
+.status-screen.is-warning {
+    --status-tone: var(--color-warning);
+    --status-tone-soft: var(--color-warning-soft);
+}
+.status-screen-standalone {
+    min-height: 100dvh;
+    background: var(--color-canvas);
+}
+.status-screen-embedded {
+    min-height: min(30rem, calc(100dvh - 7rem));
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+}
+/* Dotted backdrop that fades out toward the edges, with a soft glow of the tone behind the card. */
+.status-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, #000 30%, transparent 75%);
+}
+.status-screen::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 18%;
+    width: 520px;
+    max-width: 100%;
+    height: 320px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, var(--status-tone-soft), transparent);
+    filter: blur(10px);
+}
+.status-screen-card {
+    width: 100%;
+    max-width: 34rem;
+    text-align: center;
+}
+.status-screen-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.status-screen-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--status-tone);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+.status-screen-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+.status-screen-code {
+    font-size: clamp(4rem, 12vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    /* The negative letter-spacing would clip the last digit of the gradient text; this gives it room back. */
+    padding: 0 0.05em;
+    background: linear-gradient(180deg, var(--status-tone) 0%, color-mix(in srgb, var(--status-tone) 25%, transparent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.status-screen-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.status-screen-description {
+    max-width: 28rem;
+    margin: 0 auto;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+}
+.status-screen-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+.status-screen-extra {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+    text-align: left;
+}
+@media (max-width: 639px) {
+    .status-screen-title {
+        font-size: 1.25rem;
+    }
+    .status-screen-actions > * {
+        flex: 1 1 100%;
+    }
+}
+/* status:end */
 
 /** Toasts (sonner richColors) use the status ladder above, like Badge and Alert. */
 html [data-sonner-toaster][data-sonner-theme] {

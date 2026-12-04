@@ -2,7 +2,7 @@
 
 Diperbarui setiap selesai satu unit pekerjaan. Pegangan untuk melanjutkan di sesi baru; keputusan jangka panjang ada di [MEMORY](MEMORY.md), pekerjaan tertunda di [BACKLOG](BACKLOG.md).
 
-**Diperbarui:** 2026-11-13 (rilis v1.0.0, diulang dari awal) · **Cabang:** `main` · **Verifikasi terakhir:** `npm run check` lolos (tsc, ESLint, Prettier, pemeriksa standar, 253 tes Vitest), `npm run build` lolos, CI GitHub Actions hijau, 0 kerentanan `npm audit`. Audit dialog dan lapisan mengambang (dialog, laci, popover, dropdown, tooltip: peran, nama, Esc, fokus kembali, klik luar, layar pendek, urutan lapisan) lolos. Audit penutup sebelumnya: 5 rute × 3 lebar layar (375/768/822) tanpa luapan, tanpa kontrol tanpa nama, tanpa id ganda; langkah di README (melepas mock, rebrand) disimulasikan di salinan dan lolos.
+**Diperbarui:** 2026-11-13 (rilis v1.1.0) · **Cabang:** `main` · **Verifikasi terakhir:** `npm run check` lolos (tsc, ESLint, Prettier, pemeriksa standar, 253 tes Vitest), `npm run build` lolos, CI GitHub Actions hijau, 0 kerentanan `npm audit`. Audit dialog dan lapisan mengambang (dialog, laci, popover, dropdown, tooltip: peran, nama, Esc, fokus kembali, klik luar, layar pendek, urutan lapisan) lolos. Audit penutup sebelumnya: 5 rute × 3 lebar layar (375/768/822) tanpa luapan, tanpa kontrol tanpa nama, tanpa id ganda; langkah di README (melepas mock, rebrand) disimulasikan di salinan dan lolos.
 
 ## Yang sudah ada
 
@@ -11,7 +11,7 @@ Diperbarui setiap selesai satu unit pekerjaan. Pegangan untuk melanjutkan di ses
 - **Sesi dan profil:** `IdleTimeout` (peringatan lalu keluar otomatis), foto profil (unggah/ganti/hapus), kata sandi kedaluwarsa. **Menu:** `layouts/menu.ts` (satu daftar, submenu, label singkat, tes nama menu).
 - **Gerak:** animasi halus lewat kelas `motion-*` dan token `--ease-soft`/`--motion-*` di `src/index.css` (halaman, overlay, laci, accordion, daftar, grafik, tombol); mati bila `prefers-reduced-motion`; dijaga `src/index.motion.test.ts`. Aturannya di STANDARDS bagian Gerak.
 - **Warna:** satu keluarga status (`success`/`warning`/`info`/`danger` × base/soft/line/ink), kontras WCAG dijaga tes, toast memakai token yang sama.
-- **Layar tamu dan error:** `AuthLayout` (masuk, 2 langkah, kata sandi kedaluwarsa), `ErrorPage` layar penuh, `MaintenanceGate` (503), 10 ilustrasi SVG, pratinjau `/ui-guideline/errors/:status`.
+- **Layar tamu dan error:** `AuthLayout` (masuk, 2 langkah, kata sandi kedaluwarsa), `StatusScreen` (standalone dan embedded) dengan `ErrorPage`, `ErrorScreen` (kode referensi), `ErrorBoundary` per halaman di `AppLayout`, `MaintenanceGate` (503), 3 ilustrasi SVG untuk layar tamu, pratinjau `/ui-guideline/errors/:status`.
 - **Merek:** `src/lib/brand.ts` + `npm run rebrand` (nama, warna, favicon, email, halaman error). Anti-crawl lewat `ALLOW_INDEXING` (bawaan tertutup).
 - **Produksi:** halaman dimuat per rute (bundel awal ±130 kB gzip), Docker multi-tahap + nginx (gzip, CSP, header keamanan), CI GitHub Actions.
 - **Server tiruan** `src/mock/` lengkap sesuai `docs/API.md`; akun demo `admin` dan `kadaluarsa` (password `password`).
@@ -21,6 +21,12 @@ Diperbarui setiap selesai satu unit pekerjaan. Pegangan untuk melanjutkan di ses
 
 Diperiksa dengan Docker (image dibuat, `HEALTHCHECK` healthy, unggahan 5 MB lolos dan 9 MB 413, tanpa pelanggaran CSP), ukuran 1280/768/375px pada halaman utama dan dialog/laci/kalender baru, papan ketik (Playwright), dan tiga mesin peramban (Chromium, Firefox, WebKit).
 Menemukan dua bug nyata: `Combobox` tanpa kolom cari tidak bisa dioperasikan dengan papan ketik, dan `DateRangePicker` tampil tanpa gaya di Audit Logs karena skrip perapi impor menghapus `import 'react-day-picker/style.css'` (diperbaiki; pemeriksa standar kini menjaganya). Docker Desktop tidak berjalan di awal; saya menyalakannya untuk uji ini.
+
+## Konsep halaman error baru (2026-12-04, v1.1.0)
+
+Halaman error mengikuti konsep proyek `arsip` (`/Users/Bananay/Claude/bprbangunarta/arsip`, komponen `StatusScreen`, `ErrorScreen`, `NotFoundScreen`): ikon, kode besar, judul kata, kode referensi untuk galat, varian standalone dan embedded, tanpa ilustrasi.
+Dibuat: `status-screen.tsx`, `reference-code.tsx`, `error-screen.tsx`, `lib/reference.ts`, blok `status` di `index.css` (disalin halaman statis), `ErrorBoundary` embedded di `AppLayout`. Ilustrasi error dihapus (tinggal 3 untuk layar tamu).
+Menemukan bug lama: halaman error statis selalu gelap (token gelap menimpa terang); diperbaiki dan dijaga tes.
 
 ## Tema gelap, lisensi, rilis ulang (2026-11-13)
 

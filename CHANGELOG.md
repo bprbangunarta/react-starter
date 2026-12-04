@@ -2,6 +2,28 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [1.1.0] - 2026-12-04
+
+Konsep halaman error diganti mengikuti proyek `arsip`.
+
+### Diubah
+
+- Semua halaman error (401, 403, 404, 419, 429, 500, 503) memakai satu tata letak, `StatusScreen`: kotak ikon, kode besar yang memudar (hiasan), judul berupa kata, penjelasan, dan jalan keluar, dengan latar bertitik dan cahaya lembut sesuai nada (aksen, peringatan, bahaya). Menggantikan ilustrasi dan lencana "Kode ...".
+- Dua bentuk: `standalone` (di luar kerangka) dan `embedded` (di dalam kerangka, sidebar dan header tetap ada).
+- Halaman error statis (`error-pages/*.html`) memakai tata letak dan token yang sama, termasuk ikon pada tombol.
+- Ilustrasi kini hanya untuk layar tamu (masuk, verifikasi, kata sandi kedaluwarsa); tujuh ilustrasi khusus error dan animasinya dihapus.
+- Tombol Kembali di 404 kembali ke halaman asal, atau ke beranda bila alamat dibuka langsung.
+
+### Ditambahkan
+
+- `ErrorScreen`: galat render menampilkan **kode referensi** yang bisa disalin (`ERR-YYYYMMDD-HHMMSS-XXXX`); pesan galat asli tidak pernah tampil, detail teknis hanya saat pengembangan, dan kode yang sama ikut ke `reportError` bersama galatnya.
+- `ErrorBoundary` per halaman di `AppLayout`: halaman yang gagal menampilkan galat di dalam kerangka, "Coba lagi" merender ulang bagian itu, dan pindah halaman membersihkannya.
+- Pratinjau dan contoh embedded di UI Guideline; tes untuk `StatusScreen`, `ErrorScreen`, `ErrorBoundary`, kode referensi, aksesibilitas, dan skenario ujung ke ujung kode referensi.
+
+### Diperbaiki
+
+- Halaman error statis selalu tampil gelap karena nilai token gelap menimpa yang terang; sekarang terang secara bawaan dan gelap hanya saat sistem memintanya (dijaga tes).
+
 ## [1.0.1] - 2026-11-13
 
 ### Diperbaiki

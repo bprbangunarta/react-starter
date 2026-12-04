@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
 /**
- * Illustrations for the sign-in and error screens: flat shapes in theme colours. Used by the app and by the static error pages
- * (npm run error-pages renders these same components), so this file imports nothing but React.
+ * Illustrations for the sign-in screens (sign-in, second factor, expired password): flat shapes in theme colours.
  * Colours are the CSS variables from index.css, so a rebrand recolours them. They are decorative and hidden from screen readers.
+ * Error pages use no illustration; they use StatusScreen.
  */
 const C = {
     primary: 'var(--color-primary)',
@@ -15,9 +15,6 @@ const C = {
     muted: 'var(--color-muted)',
     success: 'var(--color-success)',
     warning: 'var(--color-warning)',
-    warningSoft: 'var(--color-warning-soft)',
-    danger: 'var(--color-danger)',
-    dangerSoft: 'var(--color-danger-soft)',
 } as const;
 
 /** Shared backdrop: a soft disc, a ground shadow and a few small marks. */
@@ -109,150 +106,10 @@ const PasswordExpired = () => (
     </Stage>
 );
 
-const NotFound = () => (
-    <Stage>
-        <rect x="64" y="28" width="92" height="116" rx="9" fill={C.surface} stroke={C.line} strokeWidth="3" />
-        <path d="M134 28l22 22h-16a6 6 0 0 1-6-6z" fill={C.soft} />
-        <rect x="78" y="62" width="52" height="6" rx="3" fill={C.line} />
-        <rect x="78" y="76" width="66" height="6" rx="3" fill={C.line} />
-        <rect x="78" y="90" width="42" height="6" rx="3" fill={C.line} />
-        <g className="ill-wander">
-            <circle cx="152" cy="110" r="27" fill={C.surface} fillOpacity="0.92" stroke={C.primary} strokeWidth="7" />
-            <path d="M172 130l22 22" stroke={C.primary} strokeWidth="10" strokeLinecap="round" />
-            <path d="M144 102a8.5 8.5 0 1 1 11.5 8c-3.2 1.6-3.5 3.2-3.5 6.5" fill="none" stroke={C.ink} strokeWidth="4" strokeLinecap="round" />
-            <circle cx="152" cy="124" r="2.8" fill={C.ink} />
-        </g>
-    </Stage>
-);
-
-const Forbidden = () => (
-    <Stage tint={C.dangerSoft}>
-        <g className="ill-shake" style={{ transformOrigin: '120px 144px' }}>
-            <path d="M96 84V66a24 24 0 0 1 48 0v18" fill="none" stroke={C.ink} strokeWidth="11" strokeLinecap="round" />
-            <rect x="80" y="80" width="80" height="64" rx="11" fill={C.primary} />
-            <rect x="80" y="80" width="40" height="64" rx="11" fill={C.surface} opacity="0.1" />
-            <circle cx="120" cy="106" r="9" fill={C.surface} />
-            <rect x="116.5" y="110" width="7" height="18" rx="3.5" fill={C.surface} />
-        </g>
-        <g className="ill-pulse">
-            <circle cx="178" cy="56" r="17" fill={C.danger} />
-            <path d="M171 49l14 14M185 49l-14 14" stroke={C.surface} strokeWidth="4.5" strokeLinecap="round" />
-        </g>
-    </Stage>
-);
-
-const Unauthorized = () => (
-    <Stage>
-        <rect x="58" y="46" width="124" height="84" rx="11" fill={C.surface} stroke={C.line} strokeWidth="3" />
-        <circle cx="94" cy="76" r="13" fill={C.soft} />
-        <path d="M72 112a22 22 0 0 1 44 0z" fill={C.soft} />
-        <rect x="128" y="66" width="42" height="6" rx="3" fill={C.line} />
-        <rect x="128" y="80" width="30" height="6" rx="3" fill={C.line} />
-        <rect x="128" y="94" width="38" height="6" rx="3" fill={C.line} />
-        <g className="ill-pulse">
-            <circle cx="176" cy="128" r="20" fill={C.primary} />
-            <rect x="167" y="127" width="18" height="14" rx="3.5" fill={C.surface} />
-            <path d="M171 127v-4a5 5 0 0 1 10 0v4" fill="none" stroke={C.surface} strokeWidth="3.5" strokeLinecap="round" />
-        </g>
-    </Stage>
-);
-
-const Expired = () => (
-    <Stage tint={C.warningSoft}>
-        <rect x="82" y="32" width="76" height="9" rx="4.5" fill={C.primary} />
-        <rect x="82" y="139" width="76" height="9" rx="4.5" fill={C.primary} />
-        <path
-            d="M90 41h60c0 30-22 39-30 49 8 10 30 19 30 49H90c0-30 22-39 30-49-8-10-30-19-30-49z"
-            fill={C.surface}
-            stroke={C.primary}
-            strokeWidth="4"
-            strokeLinejoin="round"
-        />
-        <path d="M99 47h42c-2 14-12 22-21 30-9-8-19-16-21-30z" fill={C.warning} />
-        <path d="M98 139c2-13 12-20 22-25 10 5 20 12 22 25z" fill={C.warning} />
-        <path className="ill-flow" d="M120 86v28" stroke={C.warning} strokeWidth="2.5" />
-    </Stage>
-);
-
-const TooMany = () => (
-    <Stage>
-        <path d="M54 132a66 66 0 0 1 132 0" fill="none" stroke={C.line} strokeWidth="16" strokeLinecap="round" />
-        <path d="M54 132a66 66 0 0 1 17-44" fill="none" stroke={C.success} strokeWidth="16" strokeLinecap="round" />
-        <path d="M82 76a66 66 0 0 1 76 0" fill="none" stroke={C.warning} strokeWidth="16" />
-        <path d="M169 88a66 66 0 0 1 17 44" fill="none" stroke={C.danger} strokeWidth="16" strokeLinecap="round" />
-        <path className="ill-swing" style={{ transformOrigin: '120px 132px' }} d="M120 132l40-44" stroke={C.ink} strokeWidth="6" strokeLinecap="round" />
-        <circle cx="120" cy="132" r="11" fill={C.ink} />
-        <circle cx="120" cy="132" r="4.5" fill={C.surface} />
-        <g className="ill-pulse">
-            <circle cx="178" cy="52" r="13" fill={C.danger} />
-            <rect x="176" y="44" width="4" height="10" rx="2" fill={C.surface} />
-            <circle cx="178" cy="59" r="2.3" fill={C.surface} />
-        </g>
-    </Stage>
-);
-
-const ServerError = () => (
-    <Stage tint={C.dangerSoft}>
-        <rect x="64" y="36" width="112" height="38" rx="9" fill={C.surface} stroke={C.line} strokeWidth="3" />
-        <rect x="64" y="80" width="112" height="38" rx="9" fill={C.surface} stroke={C.line} strokeWidth="3" />
-        <circle cx="82" cy="55" r="4.5" fill={C.success} />
-        <circle cx="96" cy="55" r="4.5" fill={C.line} />
-        <rect x="112" y="51" width="50" height="8" rx="4" fill={C.line} />
-        <circle className="ill-blink" cx="82" cy="99" r="4.5" fill={C.danger} />
-        <circle className="ill-blink" style={{ animationDelay: '-1.2s' }} cx="96" cy="99" r="4.5" fill={C.danger} />
-        <rect x="112" y="95" width="50" height="8" rx="4" fill={C.line} />
-        <path d="M120 118v14q0 14-14 14H84" fill="none" stroke={C.ink} strokeWidth="4.5" strokeLinecap="round" />
-        <rect x="64" y="139" width="14" height="14" rx="3" fill={C.ink} />
-        <path d="M120 146v6M134 146l6 6M128 138l8-3" stroke={C.danger} strokeWidth="3" strokeLinecap="round" />
-        <g className="ill-pulse">
-            <path d="M184 40l18 32h-36z" fill={C.danger} stroke={C.danger} strokeWidth="4" strokeLinejoin="round" />
-            <rect x="182" y="50" width="4" height="12" rx="2" fill={C.surface} />
-            <circle cx="184" cy="67" r="2.3" fill={C.surface} />
-        </g>
-    </Stage>
-);
-
-const Maintenance = () => (
-    <Stage tint={C.warningSoft}>
-        <rect x="42" y="34" width="150" height="104" rx="11" fill={C.surface} stroke={C.line} strokeWidth="3" />
-        <path d="M42 45a11 11 0 0 1 11-11h128a11 11 0 0 1 11 11v8H42z" fill={C.soft} />
-        <circle cx="56" cy="44" r="3" fill={C.line} />
-        <circle cx="66" cy="44" r="3" fill={C.line} />
-        <circle cx="76" cy="44" r="3" fill={C.line} />
-        <rect x="60" y="68" width="62" height="6" rx="3" fill={C.line} />
-        <rect x="60" y="82" width="44" height="6" rx="3" fill={C.line} />
-        <rect x="60" y="112" width="112" height="9" rx="4.5" fill={C.line} />
-        <rect className="ill-fill" style={{ transformOrigin: '60px 112px' }} x="60" y="112" width="68" height="9" rx="4.5" fill={C.primary} />
-        <g transform="translate(176 100)">
-            <g className="ill-spin">
-                {[0, 45, 90, 135].map((angle) => (
-                    <rect key={angle} x="-5" y="-34" width="10" height="68" rx="3" fill={C.primary} transform={`rotate(${angle})`} />
-                ))}
-                <circle r="25" fill={C.primary} />
-                <circle r="10" fill={C.surface} />
-            </g>
-        </g>
-        <g transform="rotate(35 90 140)">
-            <g className="ill-sway" style={{ transformOrigin: '90px 160px' }}>
-                <rect x="84" y="112" width="12" height="52" rx="6" fill={C.warning} />
-                <circle cx="90" cy="108" r="14" fill={C.warning} />
-                <rect x="85" y="92" width="10" height="14" rx="2" fill={C.warningSoft} />
-            </g>
-        </g>
-    </Stage>
-);
-
 export const ILLUSTRATIONS = {
     login: Login,
     verify: Verify,
     'password-expired': PasswordExpired,
-    'not-found': NotFound,
-    forbidden: Forbidden,
-    unauthorized: Unauthorized,
-    expired: Expired,
-    'too-many': TooMany,
-    error: ServerError,
-    maintenance: Maintenance,
 } as const;
 
 export type IllustrationName = keyof typeof ILLUSTRATIONS;

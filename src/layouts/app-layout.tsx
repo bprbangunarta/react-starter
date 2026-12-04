@@ -7,6 +7,7 @@ import { useSession } from '@/auth/session';
 import { Avatar } from '@/components/avatar';
 import { IdleTimeout } from '@/components/idle-timeout';
 import { NetworkStatus } from '@/components/network-status';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { NotificationBell } from '@/components/notification-bell';
 import { ThemeMenu } from '@/components/theme-menu';
 import { ReauthDialog } from '@/components/reauth-dialog';
@@ -207,7 +208,10 @@ export default function AppLayout() {
                         <Suspense fallback={<Skeleton className="h-24 w-full" />}>
                             {/* Keyed by the page, so each page fades in when you move to it. */}
                             <div key={pathname} className="motion-page">
-                                <Outlet />
+                                {/* A page that fails shows the error inside the shell; moving to another page clears it. */}
+                                <ErrorBoundary variant="embedded" resetKey={pathname}>
+                                    <Outlet />
+                                </ErrorBoundary>
                             </div>
                         </Suspense>
                     </main>

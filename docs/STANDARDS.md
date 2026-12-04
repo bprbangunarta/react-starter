@@ -202,7 +202,7 @@ menerapkannya sebelum halaman tergambar (skrip biasa karena CSP hanya mengizinka
 | Lapisan | header `z-30`, laci `z-40`, dialog dan penanda jaringan `z-50`, tooltip `z-60`, popover `z-70` |
 | Tabel | sel `px-3 py-1` (kolom aksi `py-0.5`: tombol ikonnya yang menentukan tinggi baris), header `text-2xs text-muted bg-canvas` kapital, `divide-y divide-line` |
 
-Layar di luar kerangka aplikasi (masuk, verifikasi 2 langkah, kata sandi kedaluwarsa) memakai `AuthLayout`; halaman error memakai `ErrorPage` layar penuh (tanpa sidebar/header, judul berupa kata, ilustrasi dari `illustrations.tsx` yang warnanya lewat variabel token). 503 adalah halaman pemeliharaan.
+Layar di luar kerangka aplikasi (masuk, verifikasi 2 langkah, kata sandi kedaluwarsa) memakai `AuthLayout`; halaman error memakai `ErrorPage` di atas `StatusScreen` (ikon, kode besar sebagai hiasan, judul berupa kata, nada aksen/peringatan/bahaya; `standalone` di luar kerangka, `embedded` di dalamnya). Galat render memakai `ErrorScreen`: kode referensi yang bisa disalin, pesan galat asli tidak pernah tampil. Halaman error tidak memakai ilustrasi. 503 adalah halaman pemeliharaan. Tata letaknya hanya memakai token (blok `status` di `index.css`, yang juga disalin halaman statis).
 
 Email (`email/login-code.ts`) dan halaman error (`error-pages/*.html`) tidak bisa memakai CSS aplikasi, jadi warnanya ditulis sebaris
 (merek email `#33479f`, parameter `brandColor`).

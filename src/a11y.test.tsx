@@ -3,6 +3,8 @@ import { axe } from 'vitest-axe';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import App from '@/App';
+import { ErrorPage } from '@/components/error-page';
+import { ErrorScreen } from '@/components/error-screen';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import FileManage from '@/pages/file-manage';
 import UiGuideline from '@/pages/ui-guideline';
@@ -53,6 +55,18 @@ describe('accessibility', () => {
         const { container } = render(<App />);
 
         await screen.findByRole('heading', { name: 'Halaman tidak ditemukan' });
+        expect(await scan(container)).toEqual([]);
+    });
+
+    it('status screens (standalone, embedded, with a reference code) have no violations', async () => {
+        const { container } = render(
+            <>
+                <ErrorPage status={503} />
+                <ErrorPage status={404} variant="embedded" back />
+                <ErrorScreen silent error={new Error('x')} onRetry={() => undefined} />
+            </>,
+        );
+
         expect(await scan(container)).toEqual([]);
     });
 

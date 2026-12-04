@@ -5,6 +5,8 @@ import { renderLoginCodeEmail } from '../../email/login-code';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { ILLUSTRATIONS, Illustration } from '@/components/illustrations';
 import type { IllustrationName } from '@/components/illustrations';
+import { ErrorPage } from '@/components/error-page';
+import { ErrorScreen } from '@/components/error-screen';
 import { ThemeMenu } from '@/components/theme-menu';
 import { MenuLink, SubMenu } from '@/layouts/app-layout';
 import { ERROR_PAGES as ERROR_SCREENS } from '@/lib/error-pages';
@@ -420,7 +422,7 @@ export default function UiGuideline() {
 
                 <Section
                     title="Ilustrasi"
-                    description="Dipakai di layar masuk dan layar error. Warnanya token tema (ikut berubah saat rebranding), dibuat sekali di components/illustrations.tsx dan dipakai juga oleh halaman error statis. Hiasan saja: teks di sebelahnya yang menyampaikan isinya."
+                    description="Dipakai di layar masuk, verifikasi, dan kata sandi kedaluwarsa (AuthLayout). Warnanya token tema (ikut berubah saat rebranding). Hiasan saja: teks di sebelahnya yang menyampaikan isinya. Halaman error tidak memakai ilustrasi; lihat Layar status di bawah."
                 >
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                         {(Object.keys(ILLUSTRATIONS) as IllustrationName[]).map((name) => (
@@ -433,8 +435,8 @@ export default function UiGuideline() {
                 </Section>
 
                 <Section
-                    title="Halaman error dan pemeliharaan"
-                    description="Layar penuh tanpa sidebar dan header: ilustrasi, apa yang terjadi dalam kata-kata (bukan hanya angka), kode kecil, dan jalan keluar. Tab di bawah adalah HTML statis di error-pages/ untuk disajikan web server saat aplikasi tidak bisa menjawab (npm run error-pages); tautan di bawahnya membuka layar yang sama di dalam aplikasi."
+                    title="Layar status: error dan pemeliharaan"
+                    description="StatusScreen: ikon, kode besar yang memudar, judul berupa kata, penjelasan, dan jalan keluar; nada aksen, bahaya, atau peringatan. Galat render menambah kode referensi yang bisa disalin (pesan galat asli tidak pernah tampil). Standalone memenuhi jendela, embedded tetap di dalam kerangka (sidebar dan header tetap ada). Tab di bawah adalah HTML statis di error-pages/ untuk disajikan web server saat aplikasi tidak bisa menjawab (npm run error-pages)."
                 >
                     <Tabs defaultValue="503">
                         <TabsList className="flex-wrap">
@@ -455,6 +457,11 @@ export default function UiGuideline() {
                             </TabsContent>
                         ))}
                     </Tabs>
+                    <SubTitle>Di dalam kerangka (embedded)</SubTitle>
+                    <div className="grid gap-3 lg:grid-cols-2">
+                        <ErrorPage status={404} variant="embedded" />
+                        <ErrorScreen silent error={new Error('Contoh galat untuk pratinjau')} onRetry={() => toast.info('Mencoba lagi…')} />
+                    </div>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
                         <span>Di dalam aplikasi, layar penuh:</span>
                         {ERROR_SCREENS.map((screen) => (

@@ -213,7 +213,7 @@ Pratinjaunya tampil di `/ui-guideline`. Untuk Laravel, versi Blade yang sama ada
 
 ## Halaman error statis
 
-Pratinjau ketujuhnya (termasuk 503 pemeliharaan) ada di `/ui-guideline` (tautan ke `/ui-guideline/errors/:status`). Semua halaman error memakai ilustrasi dan judul berupa kata, bukan kode saja (503 berjudul "Sedang dalam pemeliharaan").
+Pratinjau ketujuhnya (termasuk 503 pemeliharaan) ada di `/ui-guideline` (tautan ke `/ui-guideline/errors/:status`). Semua halaman error memakai satu tata letak, `StatusScreen`: kotak ikon, kode besar yang memudar (hiasan), judul berupa kata (503 berjudul "Sedang dalam pemeliharaan"), penjelasan, dan jalan keluar. Warnanya mengikuti nada: aksen, peringatan (kedaluwarsa, terlalu banyak permintaan, pemeliharaan), atau bahaya (akses ditolak, galat).
 
 `error-pages/` berisi HTML mandiri (tanpa aset) untuk 401, 403, 404, 419, 429, 500, dan 503, untuk disajikan server web atau
 framework saat aplikasi tidak bisa menjawab (pemeliharaan, galat server). Nama, huruf logo, dan warnanya diambil dari `src/lib/brand.ts` dan
@@ -223,9 +223,9 @@ framework saat aplikasi tidak bisa menjawab (pemeliharaan, galat server). Nama, 
 npm run error-pages -- "Nama Aplikasi"
 ```
 
-Isi kata dan ilustrasinya satu sumber dengan aplikasi (`src/lib/error-pages.ts`, `src/components/illustrations.tsx`); tes memastikan HTML yang tersimpan mutakhir.
+Isi kata, ikon, dan nadanya satu sumber dengan aplikasi (`src/lib/error-pages.ts`), tata letak dan warnanya dari `src/index.css` (blok `status`); halaman statis mengikuti tema terang atau gelap sistem. Tes memastikan HTML yang tersimpan mutakhir.
 
-Di dalam aplikasi, semua halaman error layar penuh tanpa sidebar dan header (`src/components/error-page.tsx`). 404 dari `not-found.tsx`, galat render dari `ErrorBoundary` (500), dan respons 503 dari server memunculkan `MaintenanceGate` (halaman pemeliharaan). Halaman masuk, verifikasi 2 langkah, dan kata sandi kedaluwarsa memakai `AuthLayout` (mobile first: bilah merek di tengah, ilustrasi, lembar formulir; dua kolom dari `lg`).
+Di dalam aplikasi ada dua bentuk (`variant`): **standalone** memenuhi jendela, di luar kerangka (404 dari `not-found.tsx`, respons 503 lewat `MaintenanceGate`, galat yang menjatuhkan seluruh aplikasi), dan **embedded** tetap di dalam kerangka dengan sidebar dan header (galat render sebuah halaman, ditangkap `ErrorBoundary` di `AppLayout`; pindah halaman membersihkannya). Galat render memakai `ErrorScreen`: pesan galat asli tidak pernah tampil, pengunjung hanya melihat **kode referensi** (`ERR-20261204-165116-Z03Q`) yang bisa disalin untuk dikirim ke dukungan; kode yang sama ikut ke `reportError` bersama galatnya supaya laporan bisa dicocokkan dengan log. Detail teknis hanya tampil saat pengembangan. Tombol Kembali di 404 kembali ke halaman asal, atau ke beranda bila alamat dibuka langsung.
 
 ## Aturan kode dan pemeriksaan otomatis
 
