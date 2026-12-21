@@ -2,6 +2,12 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [Belum dirilis]
+
+### Diubah
+
+- `DatePicker`: tanggal bisa diketik langsung dengan format `DD/MM/YYYY`, tidak perlu mundur bulan demi bulan; kalender tetap tersedia lewat ikon di kanan. Tanggal yang tidak ada atau di luar rentang diberi pesan dan tidak dikirim.
+
 ## [1.1.0] - 2026-12-04
 
 Konsep halaman error diganti mengikuti proyek `arsip`.

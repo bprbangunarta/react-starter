@@ -184,8 +184,8 @@ export function InputExamples() {
                         clearable
                     />
                 </Field>
-                <Field label="Tanggal">
-                    <DatePicker value={date} onChange={setDate} placeholder="Pilih tanggal" />
+                <Field label="Tanggal" hint="Ketik DD/MM/YYYY atau pilih dari kalender">
+                    <DatePicker value={date} onChange={setDate} />
                 </Field>
                 <Field label="Warna" hint="Pemilih warna, kode hex, dan warna siap pakai" className="sm:col-span-2">
                     <ColorInput value={color} onValueChange={setColor} />
