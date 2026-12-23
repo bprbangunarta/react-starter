@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
+import { BrandMark } from '@/components/brand-mark';
 import { Illustration } from '@/components/illustrations';
 import type { IllustrationName } from '@/components/illustrations';
 import { NetworkStatus } from '@/components/network-status';
 import { APP_NAME } from '@/lib/brand';
+import { useBranding } from '@/lib/branding';
 import { useTheme } from '@/lib/theme';
 import { useTitle } from '@/lib/title';
 import { cn } from '@/lib/utils';
@@ -30,7 +32,14 @@ export function AuthLayout({
 }) {
     useTitle(pageTitle ?? title);
     const { resolved } = useTheme();
-    const logo = <img src={resolved === 'dark' ? '/brand/logo-dark.png' : '/brand/logo.png'} alt={APP_NAME} className="h-12 w-auto lg:h-14" />;
+    const brand = useBranding();
+    // The drawn logo spells the built-in name, so a renamed app without its own logo shows the mark and the new name.
+    const logo =
+        brand.logo || brand.name !== APP_NAME ? (
+            <BrandMark />
+        ) : (
+            <img src={resolved === 'dark' ? '/brand/logo-dark.png' : '/brand/logo.png'} alt={APP_NAME} className="h-12 w-auto lg:h-14" />
+        );
 
     return (
         <div className="flex min-h-dvh flex-col bg-primary-soft lg:grid lg:grid-cols-2">

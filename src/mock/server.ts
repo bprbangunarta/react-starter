@@ -6,7 +6,7 @@ import { HttpError } from '@/lib/http';
 import type { Method, Params } from '@/lib/http';
 import { record, seed, verify } from '@/mock/audit';
 import type { NewEntry } from '@/mock/audit';
-import { settingsRoute } from '@/mock/settings';
+import { branding, settingsRoute } from '@/mock/settings';
 import { otpauthUri, randomBase32, randomCode, recoveryCodes, verifyTotp } from '@/mock/crypto';
 import { loadDb, saveDb } from '@/mock/db';
 import type { AuditEntry, Db, MockNotification, MockUser } from '@/mock/db';
@@ -215,6 +215,10 @@ async function finishPasswordStep(db: Db, user: MockUser): Promise<unknown> {
 async function route(method: Method, url: string, body: Body, params: Params): Promise<unknown> {
     const db = await database();
     const s = db.session;
+
+    if (method === 'GET' && url === '/branding') {
+        return branding(db);
+    }
 
     // --- session
     if (method === 'GET' && url === '/me') {

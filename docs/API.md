@@ -74,6 +74,7 @@ Kode pemulihan: 8 kode berbentuk `xxxxx-xxxxx`, sekali pakai, hanya ditampilkan 
 
 | Metode | URL | Isi / hasil |
 |---|---|---|
+| GET | `/branding` | **Tanpa sesi** (dipakai halaman masuk): `{ name, logo, favicon }`, gambar `null` = bawaan. Jangan menambah isian lain di sini |
 | GET | `/settings` | `{ identity: {app_name,full_name,description}, images: {logo,favicon,thumbnail}, environment, services: [{id,name,address}] }`; gambar `null` = bawaan |
 | PUT | `/settings/identity` | `{ app_name, full_name, description }` (maks. 40, 100, 300 karakter, semua wajib) → `{ message }`; 422 per kolom |
 | POST | `/settings/images/{logo\|favicon\|thumbnail}` | `multipart/form-data` berisi `image` (logo dan thumbnail PNG/JPG/WebP maks. 2 MB; favicon PNG/WebP maks. 512 KB) → `{ message }`; 422 `errors.image` |
@@ -81,7 +82,8 @@ Kode pemulihan: 8 kode berbentuk `xxxxx-xxxxx`, sekali pakai, hanya ditampilkan 
 | POST | `/settings/services/{id}/test` | `{ status: 'up'\|'down', latency_ms, note }` |
 
 Semua endpoint ini khusus administrator; server memeriksa hak akses, mencatat perubahan dan pengujian ke audit log, dan tidak mengirim kredensial layanan ke layar.
-Contoh ini menyimpan data saja: nama di sidebar, favicon di tab, dan pratinjau tautan tetap dari `src/lib/brand.ts` (`npm run rebrand`).
+Nama, logo, dan favicon yang disimpan langsung dipakai sidebar, halaman masuk, judul tab, dan ikon tab. Pratinjau tautan, halaman error statis, dan email
+tetap dari `src/lib/brand.ts` (`npm run rebrand`).
 
 **Pratinjau tautan:** setiap alamat menampilkan `og:title` = "Nama aplikasi - Nama lengkap", `og:description` = deskripsi, dan `og:image` = thumbnail.
 Di starter ini meta ditulis saat build (`vite.config.ts`, alamat gambar dari `SITE_URL`). Bila nilainya harus mengikuti halaman Pengaturan, server yang

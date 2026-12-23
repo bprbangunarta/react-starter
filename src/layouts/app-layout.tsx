@@ -7,6 +7,7 @@ import { useSession } from '@/auth/session';
 import { Avatar } from '@/components/avatar';
 import { IdleTimeout } from '@/components/idle-timeout';
 import { NetworkStatus } from '@/components/network-status';
+import { LogoMark } from '@/components/brand-mark';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { NotificationBell } from '@/components/notification-bell';
 import { ThemeMenu } from '@/components/theme-menu';
@@ -18,16 +19,18 @@ import { DropdownContent, DropdownItem, DropdownLabel, DropdownMenu, DropdownSep
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { MENU } from '@/layouts/menu';
 import type { MenuLinkItem } from '@/layouts/menu';
-import { APP_INITIAL, APP_NAME } from '@/lib/brand';
+import { useBranding } from '@/lib/branding';
 import { cn } from '@/lib/utils';
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
+    const { name } = useBranding();
+
     return (
         <Link to="/" onClick={onNavigate} className="flex items-center gap-2 text-sm font-semibold">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-on-primary">{APP_INITIAL}</span>
+            <LogoMark />
             {/* Trimmed to the letters and centred, so the two lines stay a little inside the height of the logo. */}
             <span className="flex h-8 min-w-0 flex-col justify-center gap-1.5">
-                <span className="overflow-x-clip text-ellipsis whitespace-nowrap leading-none [text-box:trim-both_cap_alphabetic]">{APP_NAME}</span>
+                <span className="overflow-x-clip text-ellipsis whitespace-nowrap leading-none [text-box:trim-both_cap_alphabetic]">{name}</span>
                 <span className="text-2xs leading-none font-normal text-muted [text-box:trim-both_cap_alphabetic]">Versi {__APP_VERSION__}</span>
             </span>
         </Link>

@@ -2,6 +2,12 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [Belum dirilis]
+
+### Diubah
+
+- Nama aplikasi, logo, dan favicon dari Pengaturan kini berlaku di sidebar, halaman masuk, judul tab, dan ikon tab.
+
 ## [1.2.0] - 2026-12-23
 
 Header halaman di dalam kartu, halaman Pengaturan, dan halaman masuk yang baru.

@@ -1,6 +1,7 @@
-import { lazy } from 'react';
+import { lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router';
 import { SessionProvider, useSession } from '@/auth/session';
+import { loadBranding } from '@/lib/branding';
 import AppLayout from '@/layouts/app-layout';
 import Login from '@/pages/login';
 import ErrorPreview from '@/pages/error-preview';
@@ -28,6 +29,8 @@ function RequireAuth() {
 }
 
 export default function App() {
+    useEffect(() => void loadBranding(), []);
+
     return (
         <BrowserRouter>
             <SessionProvider>

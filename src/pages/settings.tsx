@@ -10,6 +10,7 @@ import { Badge, Card, CardBody, CardFooter, CardHeader, ErrorState, PageCard, Sk
 import type { BadgeTone } from '@/components/ui/misc';
 import { Textarea } from '@/components/ui/textarea';
 import { Tip } from '@/components/ui/tooltip';
+import { loadBranding } from '@/lib/branding';
 import { useForm } from '@/lib/form';
 import { http, HttpError } from '@/lib/http';
 import { useResource } from '@/lib/resource';
@@ -67,7 +68,12 @@ function IdentityCard({ identity }: { identity: Identity }) {
                 noValidate
                 onSubmit={(e) => {
                     e.preventDefault();
-                    void form.put('/settings/identity', { onSuccess: () => form.setDefaults() });
+                    void form.put('/settings/identity', {
+                        onSuccess: () => {
+                            form.setDefaults();
+                            void loadBranding();
+                        },
+                    });
                 }}
             >
                 <CardBody className="grid gap-3 sm:grid-cols-3">
@@ -101,6 +107,7 @@ function ImageSlot({ kind, label, accept, fallback, help, src, onChanged }: (typ
         try {
             toast.success((await request()).message);
             onChanged();
+            void loadBranding();
         } catch (e) {
             failure(e);
         } finally {

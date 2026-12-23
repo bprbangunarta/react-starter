@@ -45,6 +45,13 @@ const invalid = (field: string, message: string): never => {
     throw new HttpError(422, message, { [field]: [message] });
 };
 
+/** What GET /branding answers, also before signing in: nothing but the name and the two images. */
+export function branding(db: Db) {
+    const settings = (db.settings ??= defaults());
+
+    return { name: settings.identity.app_name, logo: settings.images.logo, favicon: settings.images.favicon };
+}
+
 export async function settingsRoute(db: Db, user: MockUser, method: Method, url: string, body: Record<string, unknown>): Promise<unknown> {
     const settings = (db.settings ??= defaults());
     const log = async (entry: Omit<NewEntry, 'module' | 'method' | 'url'>) => {
