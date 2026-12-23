@@ -35,13 +35,13 @@ export function AuthLayout({
     return (
         <div className="flex min-h-dvh flex-col bg-primary-soft lg:grid lg:grid-cols-2">
             <NetworkStatus />
-            <aside className={cn('flex flex-col items-center pb-10 lg:px-12 lg:py-10', logoAsTitle ? 'lg:justify-center lg:gap-10' : 'lg:justify-between')}>
+            <aside className="flex flex-col items-center pb-10 lg:px-12 lg:py-10">
                 {!logoAsTitle && (
                     <header className="flex h-14 w-full items-center justify-center bg-canvas shadow-sm lg:h-auto lg:bg-transparent lg:shadow-none">
                         {logo}
                     </header>
                 )}
-                <Illustration name={illustration} className="mt-6 w-48 sm:w-60 lg:mt-0 lg:w-full lg:max-w-md" />
+                <Illustration name={illustration} className="mt-6 w-48 sm:w-60 lg:my-auto lg:w-full lg:max-w-md" />
             </aside>
             <main className="relative -mt-5 flex flex-1 flex-col items-center rounded-t-3xl bg-canvas px-4 pt-7 pb-8 lg:mt-0 lg:justify-center lg:rounded-none lg:px-12">
                 <div className="motion-page w-full max-w-sm">
