@@ -49,7 +49,7 @@ describe('sidebar', () => {
     it('follows the order work is done in, with short labels', () => {
         renderLayout();
 
-        expect(menu()).toEqual(['Dashboard', 'Sistem', 'Pengguna', 'Audit Logs', 'UI Guideline', 'File Manage', 'Pengaturan']);
+        expect(menu()).toEqual(['Dashboard', 'Sistem', 'Pengguna', 'Pengaturan', 'Audit Logs', 'UI Guideline', 'File Manage']);
     });
 
     it('marks the page being shown', () => {

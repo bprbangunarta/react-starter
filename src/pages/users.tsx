@@ -1,8 +1,6 @@
 import { Pencil, Plus, UsersRound, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useSession } from '@/auth/session';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/choice';
 import { Combobox } from '@/components/ui/combobox';
 import { DataTable } from '@/components/ui/data-table';
 import type { Column } from '@/components/ui/data-table';
@@ -10,13 +8,13 @@ import { DialogBody, DialogFooter, Modal } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
 import { FilterBar, SearchInput } from '@/components/ui/filter-bar';
 import { Input } from '@/components/ui/input';
-import { Badge, Card, CardHeader, PageCard } from '@/components/ui/misc';
+import { Badge, PageCard } from '@/components/ui/misc';
 import type { PageMeta } from '@/components/ui/pagination';
 import { PasswordInput } from '@/components/ui/password-input';
 import { Tip } from '@/components/ui/tooltip';
 import { useForm } from '@/lib/form';
-import { PERMISSIONS, ROLES, can } from '@/lib/permissions';
-import type { Permission, Role } from '@/lib/permissions';
+import { ROLES } from '@/lib/permissions';
+import type { Role } from '@/lib/permissions';
 import { useResource } from '@/lib/resource';
 import { useTitle } from '@/lib/title';
 
@@ -38,7 +36,7 @@ const STATUS_OPTIONS = [
     { value: 'inactive', label: 'Nonaktif' },
 ];
 
-function UserForm({ user, self, onClose, onSaved }: { user: User | null; self: boolean; onClose: () => void; onSaved: () => void }) {
+function UserForm({ user, onClose, onSaved }: { user: User | null; onClose: () => void; onSaved: () => void }) {
     const form = useForm({
         name: user?.name ?? '',
         username: user?.username ?? '',
@@ -75,23 +73,13 @@ function UserForm({ user, self, onClose, onSaved }: { user: User | null; self: b
                 </Field>
                 <Field label="Peran" required error={form.errors.role} className={user ? 'sm:col-span-2' : undefined}>
                     <Combobox
-                        searchable={false}
                         options={ROLE_OPTIONS}
                         value={form.data.role}
                         invalid={!!form.errors.role}
                         onChange={(v) => form.setData('role', v ?? 'viewer')}
                     />
                 </Field>
-                {user ? (
-                    <Switch
-                        className="sm:col-span-2"
-                        checked={form.data.active}
-                        disabled={self}
-                        onCheckedChange={(checked) => form.setData('active', checked)}
-                        label="Akun aktif"
-                        description={self ? 'Akun sendiri tidak bisa dinonaktifkan.' : 'Akun nonaktif tidak bisa masuk.'}
-                    />
-                ) : (
+                {!user && (
                     <Field label="Kata sandi awal" required error={form.errors.password} hint="Harus diganti saat masuk pertama kali">
                         <PasswordInput
                             autoComplete="new-password"
@@ -114,33 +102,8 @@ function UserForm({ user, self, onClose, onSaved }: { user: User | null; self: b
     );
 }
 
-function RolesCard() {
-    const columns: Column<Permission>[] = [
-        { key: 'permission', header: 'Hak akses', className: 'font-medium', cell: (p) => PERMISSIONS[p] },
-        ...(Object.keys(ROLES) as Role[]).map((role) => ({
-            key: role,
-            header: ROLES[role].label,
-            cell: (p: Permission) => <Badge tone={can(role, p) ? 'success' : 'neutral'}>{can(role, p) ? 'Ya' : 'Tidak'}</Badge>,
-        })),
-    ];
-
-    return (
-        <Card className="overflow-hidden">
-            <CardHeader title="Peran dan hak akses" description="Diatur di src/lib/permissions.ts; server memeriksa hal yang sama" />
-            <DataTable
-                bare
-                rows={Object.keys(PERMISSIONS) as Permission[]}
-                rowKey={(p) => p}
-                columns={columns}
-                empty={{ icon: <UsersRound />, title: 'Belum ada hak akses' }}
-            />
-        </Card>
-    );
-}
-
 export default function Users() {
     useTitle('Pengguna');
-    const { me } = useSession();
     const [filters, setFilters] = useState<Filters>({
         search: '',
         role: null,
@@ -262,9 +225,6 @@ export default function Users() {
                         : undefined
                 }
             />
-            <div className="border-t border-line p-3">
-                <RolesCard />
-            </div>
 
             <Modal
                 persistent
@@ -275,7 +235,6 @@ export default function Users() {
                 {editing && (
                     <UserForm
                         user={editing.user}
-                        self={editing.user?.id === me?.user.id}
                         onClose={() => setEditing(null)}
                         onSaved={() => {
                             setEditing(null);

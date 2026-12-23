@@ -29,10 +29,10 @@ export const MENU: { label?: string; items: MenuItem[] }[] = [
         label: 'Sistem',
         items: [
             { label: 'Pengguna', to: '/users', icon: Users, permission: 'users.manage' },
+            { label: 'Pengaturan', to: '/settings', icon: Settings, permission: 'settings.manage' },
             { label: 'Audit Logs', to: '/audit-logs', icon: ScrollText, permission: 'audit.view' },
             { label: 'UI Guideline', to: '/ui-guideline', icon: Palette },
             { label: 'File Manage', to: '/file-manage', icon: FolderOpen },
-            { label: 'Pengaturan', to: '/settings', icon: Settings, permission: 'settings.manage' },
         ],
     },
 ];

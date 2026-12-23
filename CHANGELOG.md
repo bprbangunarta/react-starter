@@ -8,7 +8,7 @@ Pengaturan berlaku di seluruh aplikasi, dan menu Pengguna dengan peran.
 
 ### Diubah
 
-- Menu **Pengguna** (`/users`): daftar, tambah, ubah, nonaktifkan, dan tiga peran (Administrator, Operator, Pengamat). Audit Logs, Pengaturan, dan Pengguna hanya terbuka bagi peran yang berhak (data tiruan di peramban dibuat ulang).
+- Menu **Pengguna** (`/users`): daftar, tambah, ubah, dan tiga peran (Administrator, Operator, Pengamat). Audit Logs, Pengaturan, dan Pengguna hanya terbuka bagi peran yang berhak (data tiruan di peramban dibuat ulang).
 - Nama aplikasi, logo, dan favicon dari Pengaturan kini berlaku di sidebar, halaman masuk, judul tab, dan ikon tab.
 
 ## [1.2.0] - 2026-12-23
