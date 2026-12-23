@@ -78,7 +78,7 @@ export function InputExamples() {
 
             <SubTitle>Angka dan mata uang (format otomatis)</SubTitle>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <Field label="Nominal (Rp)" hint="Nilai yang dikirim ke API berupa angka tanpa format">
+                <Field label="Nominal (Rp)" className="sm:col-span-2" hint="Nilai yang dikirim ke API berupa angka tanpa format">
                     <CurrencyInput value={amount} onValueChange={setAmount} placeholder="0" />
                 </Field>
                 <Field label="Angka dengan pemisah ribuan" hint="Angka bulat dengan pemisah ribuan">
@@ -100,7 +100,7 @@ export function InputExamples() {
                 <Field label="NIK (16 digit)" hint="16 digit">
                     <MaskedInput mask={MASKS.nik} value={nik} onValueChange={setNik} placeholder="3171 0123 4567 8901" />
                 </Field>
-                <Field label="NPWP (15 digit)" hint="15 digit">
+                <Field label="NPWP (15 digit)" className="sm:col-span-2" hint="15 digit">
                     <MaskedInput mask={MASKS.npwp} value={npwp} onValueChange={setNpwp} placeholder="01.234.567.8-901.234" />
                 </Field>
             </div>
@@ -187,7 +187,7 @@ export function InputExamples() {
                 <Field label="Tanggal" hint="Ketik DD/MM/YYYY atau pilih dari kalender">
                     <DatePicker value={date} onChange={setDate} />
                 </Field>
-                <Field label="Warna" hint="Pemilih warna, kode hex, dan warna siap pakai" className="sm:col-span-2">
+                <Field label="Warna" hint="Pemilih warna, kode hex, dan warna siap pakai">
                     <ColorInput value={color} onValueChange={setColor} />
                 </Field>
             </div>
@@ -203,10 +203,10 @@ export function InputExamples() {
                 <Field label="Tag (TagInput)" hint="Enter atau koma menambah; Backspace menghapus yang terakhir" className="sm:col-span-2">
                     <TagInput value={tags} onChange={setTags} maxTags={6} />
                 </Field>
-                <Field label={`Slider: ${level[0] ?? 0}%`}>
+                <Field label={`Slider: ${level[0] ?? 0}%`} className="lg:col-span-2">
                     <Slider aria-label="Tingkat" value={level} onValueChange={setLevel} />
                 </Field>
-                <Field label={`Slider rentang: ${band[0] ?? 0}–${band[1] ?? 0}`}>
+                <Field label={`Slider rentang: ${band[0] ?? 0}–${band[1] ?? 0}`} className="lg:col-span-2">
                     <Slider labels={['Dari', 'Sampai']} value={band} onValueChange={setBand} />
                 </Field>
             </div>
@@ -240,7 +240,7 @@ export function InputExamples() {
             </div>
 
             <SubTitle>Berkas</SubTitle>
-            <Field label="Lampiran" hint="PDF atau gambar, maksimal 2 MB" className="max-w-md">
+            <Field label="Lampiran" hint="PDF atau gambar, maksimal 2 MB">
                 <FileInput value={files} onValueChange={setFiles} multiple accept=".pdf,image/*" maxBytes={2 * 1024 * 1024} onReject={(m) => toast.error(m)} />
             </Field>
 
@@ -248,7 +248,6 @@ export function InputExamples() {
             <Field
                 label="Dokumen"
                 hint="Berkas langsung diunggah, dua sekaligus; yang lain menunggu giliran. Nama berkas yang memuat kata gagal sengaja ditolak untuk mencoba tombol coba lagi."
-                className="max-w-xl"
             >
                 <FileUploader
                     accept=".pdf,image/*"

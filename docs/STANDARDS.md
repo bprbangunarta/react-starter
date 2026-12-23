@@ -104,6 +104,10 @@ Semua UI baru mengikuti pola yang ada; jangan membuat gaya baru per halaman. Acu
   Tombol di footer: batal paling kiri, konfirmasi paling kanan, **teks saja**; hint boleh di kiri. Jangan menaruh tombol Simpan di dalam body
   atau membuat judul kartu dengan `<h2>` buatan sendiri. Contoh: kartu Kata sandi di Profil dan bagian "Kartu" di `/ui-guideline`.
 - **Form:** grid 2–4 kolom dalam `Card` per seksi (judul `text-sm font-semibold`), `Field` dengan label `text-xs`, tanda `*` merah untuk wajib.
+- **Baris form selalu penuh:** di card form, setiap baris kolom mengisi penuh lebar wadahnya di **semua** breakpoint; tidak ada sisa ruang kosong di kanan dan
+  tidak membatasi isian dengan `max-w-*`. Bila jumlah isian tidak pas dengan jumlah kolom, lebarkan salah satu (`sm:col-span-2`, `lg:col-span-2`) sampai barisnya
+  penuh dan rapi. Kolom yang dilebarkan ikut permintaan; bila tidak ada, dipilih dari isinya (yang paling panjang: nama, alamat, nominal, NPWP, pilihan ganda, tag,
+  catatan; kode, jam, dan angka kecil tetap sempit). Contoh: `src/pages/ui-guideline/inputs.tsx`.
 - **Tanpa keterangan di bawah isian:** di bawah isian hanya galat validasi yang tampil. Keterangan isian diberikan sebagai `hint` `Field`: tampil sebagai tooltip pada
   ikon info di samping label dan dibaca pembaca layar sebagai deskripsi isian. Hint pendek: untuk satu hal yang tidak terlihat dari label (format, batas, akibat
   pilihan); yang lebih panjang masuk ke deskripsi kartu atau halaman. `Textarea` tidak punya hint sendiri dan tidak ada apa pun di bawahnya: penghitung huruf (`0/200`) tampil `Field` di kanan label, supaya jarak ke komponen di bawahnya tetap; baris sakelar dan
