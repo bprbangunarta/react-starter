@@ -140,7 +140,7 @@ export default function UiGuideline() {
                         <Button variant="outline" onClick={() => toast.success('Contoh toast sukses')}>
                             Coba toast
                         </Button>
-                        <Button variant="outline" onClick={() => toast.success('Contoh toast di bawah', { position: 'bottom-center' })}>
+                        <Button variant="outline" onClick={() => toast.success('Contoh toast di bawah', { position: 'bottom-right' })}>
                             Toast di bawah
                         </Button>
                     </>
