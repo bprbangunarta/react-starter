@@ -149,6 +149,12 @@ Walau hanya frontend statis, dasar-dasar produksinya sudah ada. Yang **sengaja b
 Yang belum ada (beserta alasan dan prioritasnya) dicatat di [docs/ai/BACKLOG.md](docs/ai/BACKLOG.md).
 
 <a id="indexing"></a>
+## Pratinjau tautan
+
+Alamat mana pun yang dibagikan menampilkan pratinjau yang sama: "Nama aplikasi - Nama lengkap", deskripsi, dan `public/brand/thumbnail.png`. Nilainya dari
+`src/lib/brand.ts`. Bangun dengan `SITE_URL=https://admin.example.com npm run build` (Docker: `--build-arg SITE_URL=...`) agar alamat gambar lengkap;
+tanpa itu banyak aplikasi tidak menampilkan gambar. Gambar bawaan dibuat ulang dengan `node scripts/brand-images.mjs`.
+
 ## Akses mesin pencarian (anti-crawl)
 
 Ini aplikasi admin internal, jadi **bawaannya tertutup bagi mesin pencari**: meta `noindex, nofollow`, `robots.txt` berisi `Disallow: /`,

@@ -7,6 +7,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 ### Ditambahkan
 
 - Menu **Pengaturan** (`/settings`): identitas aplikasi, logo/favicon/thumbnail, dan status layanan yang bisa diuji (data tiruan).
+- Gambar bawaan logo (800×200), favicon (512×512), dan thumbnail (1200×630) di `public/brand/`, dibuat ulang oleh `npm run rebrand`.
+- Pratinjau tautan (Open Graph) yang sama untuk semua alamat: "Nama aplikasi - Nama lengkap", deskripsi, dan thumbnail; `SITE_URL` untuk alamat gambar lengkap. `robots.txt` mengizinkan bot pratinjau, mesin pencari tetap ditutup.
 
 ### Diubah
 

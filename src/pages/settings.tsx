@@ -9,25 +9,37 @@ import { Input } from '@/components/ui/input';
 import { Badge, Card, CardBody, CardFooter, CardHeader, ErrorState, PageCard, Skeleton } from '@/components/ui/misc';
 import type { BadgeTone } from '@/components/ui/misc';
 import { Textarea } from '@/components/ui/textarea';
-import { APP_INITIAL } from '@/lib/brand';
 import { useForm } from '@/lib/form';
 import { http, HttpError } from '@/lib/http';
 import { useResource } from '@/lib/resource';
 import { useTitle } from '@/lib/title';
 
-type Identity = { app_name: string; tagline: string; full_name: string; description: string };
+type Identity = { app_name: string; full_name: string; description: string };
 type ImageKind = 'logo' | 'favicon' | 'thumbnail';
 type Service = { id: string; name: string; address: string };
 type Check = { status: 'up' | 'down'; latency_ms: number; note: string };
 type SettingsData = { identity: Identity; images: Record<ImageKind, string | null>; environment: string; services: Service[] };
 
-const IMAGES: { kind: ImageKind; label: string; accept: string; help: string }[] = [
-    { kind: 'logo', label: 'Logo', accept: 'image/png,image/jpeg,image/webp', help: 'PNG, JPG, atau WebP, maksimal 2 MB. Dipakai di kepala hasil cetak.' },
-    { kind: 'favicon', label: 'Favicon', accept: 'image/png,image/webp', help: 'PNG atau WebP persegi, maksimal 512 KB. Ikon di tab peramban.' },
+const IMAGES: { kind: ImageKind; label: string; accept: string; fallback: string; help: string }[] = [
+    {
+        kind: 'logo',
+        label: 'Logo',
+        accept: 'image/png,image/jpeg,image/webp',
+        fallback: '/brand/logo.png',
+        help: 'PNG, JPG, atau WebP, maksimal 2 MB, disarankan 800 × 200. Dipakai di kepala hasil cetak.',
+    },
+    {
+        kind: 'favicon',
+        label: 'Favicon',
+        accept: 'image/png,image/webp',
+        fallback: '/brand/favicon.png',
+        help: 'PNG atau WebP persegi, maksimal 512 KB, disarankan 512 × 512. Ikon di tab peramban.',
+    },
     {
         kind: 'thumbnail',
         label: 'Thumbnail',
         accept: 'image/png,image/jpeg,image/webp',
+        fallback: '/brand/thumbnail.png',
         help: 'PNG, JPG, atau WebP, maksimal 2 MB, disarankan 1200 × 630. Pratinjau saat tautan dibagikan.',
     },
 ];
@@ -49,7 +61,7 @@ function IdentityCard({ identity }: { identity: Identity }) {
 
     return (
         <Card>
-            <CardHeader title="Identitas" description="Nama dan keterangan aplikasi" />
+            <CardHeader title="Identitas" description="Nama dan keterangan aplikasi, juga tampil saat tautan dibagikan" />
             <form
                 noValidate
                 onSubmit={(e) => {
@@ -57,17 +69,14 @@ function IdentityCard({ identity }: { identity: Identity }) {
                     void form.put('/settings/identity', { onSuccess: () => form.setDefaults() });
                 }}
             >
-                <CardBody className="grid gap-3 sm:grid-cols-2">
+                <CardBody className="grid gap-3 sm:grid-cols-3">
                     <Field label="Nama aplikasi" required error={form.errors.app_name} hint="Nama pendek, tampil di judul tab">
                         <Input maxLength={40} {...text('app_name')} />
-                    </Field>
-                    <Field label="Tagline" required error={form.errors.tagline}>
-                        <Input maxLength={60} {...text('tagline')} />
                     </Field>
                     <Field label="Nama lengkap" required error={form.errors.full_name} className="sm:col-span-2">
                         <Input maxLength={100} {...text('full_name')} />
                     </Field>
-                    <Field label="Deskripsi" required error={form.errors.description} className="sm:col-span-2">
+                    <Field label="Deskripsi" required error={form.errors.description} className="sm:col-span-3">
                         <Textarea maxLength={300} {...text('description')} />
                     </Field>
                 </CardBody>
@@ -81,7 +90,7 @@ function IdentityCard({ identity }: { identity: Identity }) {
     );
 }
 
-function ImageSlot({ kind, label, accept, help, src, onChanged }: (typeof IMAGES)[number] & { src: string | null; onChanged: () => void }) {
+function ImageSlot({ kind, label, accept, fallback, help, src, onChanged }: (typeof IMAGES)[number] & { src: string | null; onChanged: () => void }) {
     const input = useRef<HTMLInputElement>(null);
     const [busy, setBusy] = useState(false);
 
@@ -119,11 +128,7 @@ function ImageSlot({ kind, label, accept, help, src, onChanged }: (typeof IMAGES
                 <Badge tone={src ? 'info' : 'neutral'}>{src ? 'Diganti' : 'Bawaan'}</Badge>
             </div>
             <div className="flex h-28 items-center justify-center overflow-hidden rounded-md border border-line bg-canvas p-3">
-                {src ? (
-                    <img src={src} alt={`${label} saat ini`} className="max-h-full max-w-full object-contain" />
-                ) : (
-                    <span className="flex size-12 items-center justify-center rounded-lg bg-primary text-xl font-bold text-on-primary">{APP_INITIAL}</span>
-                )}
+                <img src={src ?? fallback} alt={`${label} saat ini`} className="max-h-full max-w-full object-contain" />
             </div>
             <p className="flex-1 text-xs text-muted">{help}</p>
             <div className="flex items-center gap-2">

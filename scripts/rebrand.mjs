@@ -119,6 +119,13 @@ try {
     );
 }
 
+try {
+    execFileSync(process.execPath, ['scripts/brand-images.mjs'], { cwd: root, stdio: 'ignore' });
+    done('logo, favicon, dan thumbnail bawaan dibuat ulang (public/brand/)');
+} catch {
+    console.warn('! public/brand/*.png belum dibuat ulang. Jalankan: npx playwright install chromium && node scripts/brand-images.mjs');
+}
+
 execFileSync(join(root, 'node_modules/.bin/tsx'), ['scripts/generate-error-pages.ts'], { cwd: root, stdio: 'ignore' });
 done('halaman error statis dibuat ulang (error-pages/)');
 console.log('\nSelesai. Jalankan: npm run check && npm run dev');

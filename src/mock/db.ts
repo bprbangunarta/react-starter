@@ -63,7 +63,7 @@ export type Session = {
 };
 
 export type MockSettings = {
-    identity: { app_name: string; tagline: string; full_name: string; description: string };
+    identity: { app_name: string; full_name: string; description: string };
     /** Data URL of a replaced image, or null for the default. */
     images: { logo: string | null; favicon: string | null; thumbnail: string | null };
 };

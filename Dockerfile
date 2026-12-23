@@ -2,6 +2,8 @@
 FROM node:22-alpine AS build
 # Internal admin app: closed to search engines by default. Open with: docker build --build-arg ALLOW_INDEXING=true .
 ARG ALLOW_INDEXING=false
+ARG SITE_URL=""
+ENV SITE_URL=$SITE_URL
 ENV ALLOW_INDEXING=$ALLOW_INDEXING
 WORKDIR /app
 COPY package.json package-lock.json ./
