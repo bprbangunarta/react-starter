@@ -69,17 +69,17 @@ Semua UI baru mengikuti pola yang ada; jangan membuat gaya baru per halaman. Acu
 (sidebar → UI Guideline): tampilan baru harus terlihat sama. Perubahan pola memperbaiki komponen bersama dan diterapkan ke semua halaman.
 
 - **Pakai ulang** `src/components/ui` (Button, Input, Field, Combobox, MultiCombobox, DatePicker, Modal/ConfirmDialog, Dropdown, Tabs, Tip, Card, Alert, Badge,
-  EmptyState, ErrorState, Skeleton, PageHeader, DataTable, BarChart, ColumnChart, DonutChart, dan isian khusus). Ubah komponen dengan memperbaiki komponen
+  EmptyState, ErrorState, Skeleton, PageCard, DataTable, BarChart, ColumnChart, DonutChart, dan isian khusus). Ubah komponen dengan memperbaiki komponen
   bersama di `components/ui`, bukan dengan gaya satu kali di halaman. Jangan pakai kontrol native atau berukuran lain.
-- **Layout:** sidebar `w-60` (laci ponsel `w-64`), header `h-12`, konten `p-3 sm:p-5`, jarak antar seksi `gap-3`. `PageHeader`: judul
-  `text-base font-semibold`, keterangan `text-xs text-muted`, aksi di kanan; susunannya sudah disepakati, jangan diubah tanpa diminta.
+- **Layout:** sidebar `w-60` (laci ponsel `w-64`), header `h-12`, konten `p-3 sm:p-5`, jarak antar seksi `gap-3`. `PageCard`: judul
+  `text-sm font-semibold`, keterangan `text-xs text-muted`, aksi di kanan; susunannya sudah disepakati, jangan diubah tanpa diminta.
 - **Baris teks + aksi** (header halaman/blok/dialog, baris pengaturan): `flex flex-wrap items-center justify-between gap-2`, teks
   `min-w-0`. `items-start justify-between` hanya untuk opsi `Combobox` **[mesin]**.
-- **Header halaman:** keterangan pendek, tidak mengulang data yang sudah tampil di isi halaman. Tombol di `actions` `PageHeader` berlebar sama: di ponsel mengisi lebar penuh dalam dua kolom sama lebar seperti filter
+- **Header halaman:** keterangan pendek, tidak mengulang data yang sudah tampil di isi halaman. Tombol di `actions` `PageCard` berlebar sama: di ponsel mengisi lebar penuh dalam dua kolom sama lebar seperti filter
   (tombol terakhir yang ganjil memenuhi dua kolom), dari `sm` ke atas di kanan dengan lebar sepanjang label terpanjang. Isi `actions` dengan tombolnya langsung (fragment),
   **tanpa `div` pembungkus** **[mesin]**. Semua varian `Button` punya kotak border 1px yang sama (transparan bila tak terlihat), jadi dua tombol bersebelahan sama besar sampai ke piksel.
-- **Header di dalam kartu** (pola baru, sejauh ini di Audit Logs): `Card` berisi `CardHeader page` (judul `h1`, keterangan, tombol halaman) lalu isinya; tabel memakai
-  `DataTable bare` supaya tidak ada kartu di dalam kartu. Contoh: `src/pages/audit-logs.tsx`.
+- **Semua halaman dalam satu kartu:** bungkus isi halaman dengan `PageCard` (header: judul `h1`, keterangan, tombol halaman; isinya di dalam, termasuk breadcrumb).
+  Di dalamnya tabel memakai `DataTable bare`; dialog dan laci ditaruh di luar `PageCard`. Contoh: `src/pages/audit-logs.tsx`.
 - **Daftar:** selalu punya keadaan memuat (Skeleton), kosong, dan galat; setiap aksi memberi toast (sonner) sukses/gagal.
 - **Tombol** (ikon atau tidak ditentukan oleh **tempatnya**, bukan selera):
 
@@ -94,10 +94,11 @@ Semua UI baru mengikuti pola yang ada; jangan membuat gaya baru per halaman. Acu
 
   Urutan footer: batal paling kiri, konfirmasi paling kanan. Satu tempat tidak boleh bercampur: bila satu footer atau satu toolbar sudah memakai ikon,
   semua tombolnya memakai ikon (kecuali tabel di atas).
+- **Lebar dialog:** bawaan `max-w-xl`, `wide` `max-w-3xl`, `wide="xl"` `max-w-4xl`; konfirmasi `max-w-md`. Di ponsel selebar layar dikurangi 1rem tiap sisi.
 - **Posisi dialog:** di **atas** layar (`top-4`, di desktop `top-12`), bukan di tengah. Sudah bawaan `Modal` dan `ConfirmDialog`; jangan diubah per halaman.
 - **Dialog** punya tiga bagian, seperti kartu: **header** (judul; subjudul satu baris hanya untuk dialog form), **body** (`DialogBody`: isi formulir, atau **pesan konfirmasi**),
   dan **footer** (`DialogFooter`, tombol teks saja). Pesan di `ConfirmDialog` ada di body, bukan di header; jangan menaruh teks panjang di `description` `Modal`. Dialog baca-saja (detail) tidak punya footer: tombol X di header sudah menutupnya, jadi tombol "Tutup" tidak diulang.
-  Dialog yang memakai `Modal` wajib memakai `DialogBody` **[mesin]**. Tambah/ubah data: modal kecil (`max-w-sm`) atau form satu halaman; `ConfirmDialog` sebelum menghapus.
+  Dialog yang memakai `Modal` wajib memakai `DialogBody` **[mesin]**. Tambah/ubah data: modal (`Modal`, lebar bawaan) atau form satu halaman; `ConfirmDialog` sebelum menghapus.
 - **Kartu (header, body, footer)** disusun seperti dialog: `CardHeader` (judul `text-sm font-semibold`, keterangan opsional, aksi/badge di kanan,
   garis bawah), `CardBody` (isi, `p-3`), dan `CardFooter` (garis atas) **hanya bila kartu punya tombol** kirim/batal. Kartu tanpa tombol tidak punya footer.
   Tombol di footer: batal paling kiri, konfirmasi paling kanan, **teks saja**; hint boleh di kiri. Jangan menaruh tombol Simpan di dalam body

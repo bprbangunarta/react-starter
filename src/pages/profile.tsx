@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { CodeInput } from '@/components/ui/code-input';
 import { DialogBody, DialogFooter, Modal } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
-import { Badge, Card, CardBody, CardFooter, CardHeader, PageHeader } from '@/components/ui/misc';
+import { Badge, Card, CardBody, CardFooter, CardHeader, PageCard } from '@/components/ui/misc';
 import { useForm } from '@/lib/form';
 import { http, HttpError } from '@/lib/http';
 import { useResource } from '@/lib/resource';
@@ -222,86 +222,89 @@ export default function Profile() {
 
     return (
         <>
-            <PageHeader title="Profil" description="Akun Anda dan cara Anda masuk" />
-            <div className="grid gap-3 lg:grid-cols-2">
-                <div className="flex flex-col gap-3">
-                    <Card>
-                        <CardHeader title="Akun" />
-                        <CardBody className="flex flex-col gap-3">
-                            <AvatarEditor name={account.name} src={me?.user.avatar_url ?? null} onChanged={() => void refresh()} />
-                            <dl className="grid gap-3 border-t border-line pt-3 sm:grid-cols-2">
-                                <Detail label="Nama">{account.name}</Detail>
-                                <Detail label="Nama pengguna">{account.username}</Detail>
-                                <Detail label="Email">{account.email}</Detail>
-                            </dl>
-                        </CardBody>
+            <PageCard title="Profil" description="Akun Anda dan cara Anda masuk">
+                <div className="grid gap-3 p-3 lg:grid-cols-2">
+                    <div className="flex flex-col gap-3">
+                        <Card>
+                            <CardHeader title="Akun" />
+                            <CardBody className="flex flex-col gap-3">
+                                <AvatarEditor name={account.name} src={me?.user.avatar_url ?? null} onChanged={() => void refresh()} />
+                                <dl className="grid gap-3 border-t border-line pt-3 sm:grid-cols-2">
+                                    <Detail label="Nama">{account.name}</Detail>
+                                    <Detail label="Nama pengguna">{account.username}</Detail>
+                                    <Detail label="Email">{account.email}</Detail>
+                                </dl>
+                            </CardBody>
+                        </Card>
+                        <PasswordCard />
+                    </div>
+                    <Card className="self-start">
+                        <CardHeader
+                            title="Verifikasi dua langkah"
+                            actions={enabled && <Badge tone={method ? 'success' : 'warning'}>{method ? 'Aktif' : 'Mati'}</Badge>}
+                        />
+                        {!enabled ? (
+                            <p className="p-3 text-sm text-muted">Verifikasi dua langkah dimatikan oleh administrator.</p>
+                        ) : (
+                            <div className="flex flex-col divide-y divide-line">
+                                <div className="flex items-center justify-between gap-3 p-3">
+                                    <div className="flex gap-2.5">
+                                        <Smartphone className="mt-0.5 size-4 shrink-0 text-muted" />
+                                        <div>
+                                            <p className="text-sm font-medium">Aplikasi authenticator</p>
+                                            <p className="text-xs text-muted">
+                                                Kode dari aplikasi seperti Google Authenticator atau Microsoft Authenticator. Disarankan.
+                                            </p>
+                                            {method === 'totp' && (
+                                                <p className="mt-1 text-xs text-muted">{twoFactor.recoveryRemaining} kode pemulihan tersisa</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                    {method === 'totp' ? (
+                                        <Badge tone="success">Dipakai</Badge>
+                                    ) : (
+                                        <Button size="sm" variant={method ? 'outline' : 'primary'} onClick={() => void startTotp()}>
+                                            <ShieldCheck /> {method ? 'Ganti' : 'Atur'}
+                                        </Button>
+                                    )}
+                                </div>
+                                <div className="flex items-center justify-between gap-3 p-3">
+                                    <div className="flex gap-2.5">
+                                        <Mail className="mt-0.5 size-4 shrink-0 text-muted" />
+                                        <div>
+                                            <p className="text-sm font-medium">Kode email</p>
+                                            <p className="text-xs text-muted">
+                                                {twoFactor.emailAvailable
+                                                    ? `Kode dikirim ke ${account.email} setiap kali Anda masuk.`
+                                                    : 'Akun Anda tidak punya alamat email yang bisa menerima kode.'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    {method === 'email' ? (
+                                        <Badge tone="success">Dipakai</Badge>
+                                    ) : (
+                                        <Button
+                                            size="sm"
+                                            variant={method ? 'outline' : 'primary'}
+                                            disabled={!twoFactor.emailAvailable}
+                                            onClick={() => setEmailOpen(true)}
+                                        >
+                                            <KeyRound /> {method ? 'Ganti' : 'Atur'}
+                                        </Button>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                        {enabled && method && (
+                            <CardFooter className="justify-end">
+                                <Button size="sm" variant="outline" onClick={() => setDisableOpen(true)}>
+                                    Matikan
+                                </Button>
+                            </CardFooter>
+                        )}
                     </Card>
-                    <PasswordCard />
                 </div>
-                <Card className="self-start">
-                    <CardHeader
-                        title="Verifikasi dua langkah"
-                        actions={enabled && <Badge tone={method ? 'success' : 'warning'}>{method ? 'Aktif' : 'Mati'}</Badge>}
-                    />
-                    {!enabled ? (
-                        <p className="p-3 text-sm text-muted">Verifikasi dua langkah dimatikan oleh administrator.</p>
-                    ) : (
-                        <div className="flex flex-col divide-y divide-line">
-                            <div className="flex items-center justify-between gap-3 p-3">
-                                <div className="flex gap-2.5">
-                                    <Smartphone className="mt-0.5 size-4 shrink-0 text-muted" />
-                                    <div>
-                                        <p className="text-sm font-medium">Aplikasi authenticator</p>
-                                        <p className="text-xs text-muted">
-                                            Kode dari aplikasi seperti Google Authenticator atau Microsoft Authenticator. Disarankan.
-                                        </p>
-                                        {method === 'totp' && <p className="mt-1 text-xs text-muted">{twoFactor.recoveryRemaining} kode pemulihan tersisa</p>}
-                                    </div>
-                                </div>
-                                {method === 'totp' ? (
-                                    <Badge tone="success">Dipakai</Badge>
-                                ) : (
-                                    <Button size="sm" variant={method ? 'outline' : 'primary'} onClick={() => void startTotp()}>
-                                        <ShieldCheck /> {method ? 'Ganti' : 'Atur'}
-                                    </Button>
-                                )}
-                            </div>
-                            <div className="flex items-center justify-between gap-3 p-3">
-                                <div className="flex gap-2.5">
-                                    <Mail className="mt-0.5 size-4 shrink-0 text-muted" />
-                                    <div>
-                                        <p className="text-sm font-medium">Kode email</p>
-                                        <p className="text-xs text-muted">
-                                            {twoFactor.emailAvailable
-                                                ? `Kode dikirim ke ${account.email} setiap kali Anda masuk.`
-                                                : 'Akun Anda tidak punya alamat email yang bisa menerima kode.'}
-                                        </p>
-                                    </div>
-                                </div>
-                                {method === 'email' ? (
-                                    <Badge tone="success">Dipakai</Badge>
-                                ) : (
-                                    <Button
-                                        size="sm"
-                                        variant={method ? 'outline' : 'primary'}
-                                        disabled={!twoFactor.emailAvailable}
-                                        onClick={() => setEmailOpen(true)}
-                                    >
-                                        <KeyRound /> {method ? 'Ganti' : 'Atur'}
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-                    )}
-                    {enabled && method && (
-                        <CardFooter className="justify-end">
-                            <Button size="sm" variant="outline" onClick={() => setDisableOpen(true)}>
-                                Matikan
-                            </Button>
-                        </CardFooter>
-                    )}
-                </Card>
-            </div>
+            </PageCard>
 
             <Modal
                 persistent

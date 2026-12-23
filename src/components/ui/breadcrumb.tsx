@@ -7,7 +7,7 @@ export type Crumb = {
     to?: string;
 };
 
-/** Where the page sits in the app: parents are links, the last crumb is the current page. Place it above the `PageHeader`. */
+/** Where the page sits in the app: parents are links, the last crumb is the current page. Place it inside the `PageCard`, above what it describes. */
 export function Breadcrumb({ items }: { items: Crumb[] }) {
     return (
         <nav aria-label="Jejak halaman" className="min-w-0 text-xs text-muted">

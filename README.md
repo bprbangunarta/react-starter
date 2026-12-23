@@ -165,7 +165,7 @@ pembatasan jaringan (VPN/IP).
 
 ## Menambah halaman
 
-1. **Halaman:** buat `src/pages/orders.tsx`, pakai `useTitle`, `PageHeader`, dan komponen dari `components/ui`.
+1. **Halaman:** buat `src/pages/orders.tsx`, pakai `useTitle`, `PageCard`, dan komponen dari `components/ui`.
 2. **Rute:** tambahkan di `src/App.tsx` di dalam grup `AppLayout`:
    `<Route path="/orders" element={<Orders />} />`
 3. **Menu:** tambahkan satu objek di `MENU` pada `src/layouts/menu.ts` (`label`, `to`, `icon` dari lucide-react). Satu nama dari label sampai berkas: `/orders` untuk "Orders" berarti `pages/orders.tsx` dan rute `/orders` (tes menegakkannya); label maksimal dua kata dan 15 karakter.

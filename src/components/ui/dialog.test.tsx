@@ -133,8 +133,8 @@ describe('focus', () => {
 
 describe('Modal width', () => {
     it.each([
-        [undefined, 'max-w-sm'],
-        [true, 'max-w-2xl'],
+        [undefined, 'max-w-xl'],
+        [true, 'max-w-3xl'],
         ['xl' as const, 'max-w-4xl'],
     ])('wide=%s uses %s', (wide, expected) => {
         render(

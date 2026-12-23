@@ -6,8 +6,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 ### Diubah
 
-- Audit Logs: judul, keterangan, dan tombol halaman kini berada di header kartu yang sama dengan filter dan tabel (`CardHeader page`).
+- Semua halaman berada dalam satu kartu: judul, keterangan, dan tombol di header, isinya di dalam (`PageCard`, menggantikan `PageHeader`).
 - Detail entri Audit Logs: dialog lebih lebar, kolom label berlatar abu, dan contoh data perubahan yang lebih lengkap (data tiruan di peramban dibuat ulang).
+- Dialog diperlebar: bawaan 540px (dari 360px), `wide` 720px, konfirmasi 450px.
 - Dialog (`Modal` dan `ConfirmDialog`) muncul di bagian atas layar, tidak lagi di tengah.
 - Audit Logs: tombol menjadi "Periksa" dan "Ekspor".
 - `DatePicker`: tanggal bisa diketik langsung dengan format `DD/MM/YYYY`, tidak perlu mundur bulan demi bulan; kalender tetap tersedia lewat ikon di kanan. Tanggal yang tidak ada atau di luar rentang diberi pesan dan tidak dikirim.

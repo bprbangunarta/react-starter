@@ -28,7 +28,7 @@ import { Field } from '@/components/ui/field';
 import { FileUploader } from '@/components/ui/file-uploader';
 import { FilterBar, SearchInput } from '@/components/ui/filter-bar';
 import { Input } from '@/components/ui/input';
-import { Card, CardBody, EmptyState, PageHeader } from '@/components/ui/misc';
+import { EmptyState, PageCard } from '@/components/ui/misc';
 import { Progress } from '@/components/ui/progress';
 import { Tip } from '@/components/ui/tooltip';
 import { formatBytes, formatDate } from '@/lib/format';
@@ -327,10 +327,7 @@ export default function FileManage() {
 
     return (
         <>
-            <div className="mb-2">
-                <Breadcrumb items={crumbs} />
-            </div>
-            <PageHeader
+            <PageCard
                 title="File Manage"
                 description="Contoh pengelola berkas: folder, unggah, ubah nama, dan hapus (data demo di memori)"
                 actions={
@@ -343,71 +340,73 @@ export default function FileManage() {
                         </Button>
                     </>
                 }
-            />
-
-            <Card className="mb-3">
-                <CardBody>
+            >
+                <div className="border-b border-line p-3">
                     <Progress
                         label={`Penyimpanan terpakai: ${formatBytes(used)} dari ${formatBytes(QUOTA)}`}
                         value={usedPercent}
                         tone={usedPercent >= 95 ? 'danger' : usedPercent >= 80 ? 'warning' : 'primary'}
                     />
-                </CardBody>
-            </Card>
+                </div>
+                <div className="border-b border-line px-3 py-2">
+                    <Breadcrumb items={crumbs} />
+                </div>
 
-            {view === 'list' ? (
-                <DataTable
-                    columns={columns}
-                    rows={visible}
-                    rowKey={(i) => i.id}
-                    toolbar={toolbar}
-                    empty={empty}
-                    sort={{
-                        sort: order.sort,
-                        direction: order.direction,
-                        onSort: (column) => setOrder((o) => ({ sort: column, direction: o.sort === column && o.direction === 'asc' ? 'desc' : 'asc' })),
-                    }}
-                    onRowClick={(item) => (item.type === 'file' ? setDetail(item) : openFolder(item))}
-                />
-            ) : (
-                <Card>
-                    {toolbar}
-                    {visible.length === 0 ? (
-                        <EmptyState icon={empty.icon} title={empty.title} description={empty.description} />
-                    ) : (
-                        <ul className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                            {visible.map((item, index) => {
-                                const { icon: Icon, label } = kindOf(item);
+                {view === 'list' ? (
+                    <DataTable
+                        bare
+                        columns={columns}
+                        rows={visible}
+                        rowKey={(i) => i.id}
+                        toolbar={toolbar}
+                        empty={empty}
+                        sort={{
+                            sort: order.sort,
+                            direction: order.direction,
+                            onSort: (column) => setOrder((o) => ({ sort: column, direction: o.sort === column && o.direction === 'asc' ? 'desc' : 'asc' })),
+                        }}
+                        onRowClick={(item) => (item.type === 'file' ? setDetail(item) : openFolder(item))}
+                    />
+                ) : (
+                    <>
+                        {toolbar}
+                        {visible.length === 0 ? (
+                            <EmptyState icon={empty.icon} title={empty.title} description={empty.description} />
+                        ) : (
+                            <ul className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                                {visible.map((item, index) => {
+                                    const { icon: Icon, label } = kindOf(item);
 
-                                return (
-                                    <li
-                                        key={item.id}
-                                        className="motion-item relative flex flex-col rounded-lg border border-line bg-surface p-3 transition-[background-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-canvas hover:shadow-sm"
-                                        style={{ '--i': Math.min(index, 12) } as React.CSSProperties}
-                                    >
-                                        <div className="absolute top-1 right-1">{actions(item)}</div>
-                                        <button
-                                            type="button"
-                                            onClick={() => (item.type === 'file' ? setDetail(item) : openFolder(item))}
-                                            className="flex min-w-0 flex-col items-start gap-2 rounded text-left focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
+                                    return (
+                                        <li
+                                            key={item.id}
+                                            className="motion-item relative flex flex-col rounded-lg border border-line bg-surface p-3 transition-[background-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-canvas hover:shadow-sm"
+                                            style={{ '--i': Math.min(index, 12) } as React.CSSProperties}
                                         >
-                                            <Icon className={cn('size-9', item.type === 'folder' ? 'text-primary' : 'text-muted')} />
-                                            <span className="w-full min-w-0">
-                                                <span className="block truncate text-sm font-medium" title={item.name}>
-                                                    {item.name}
+                                            <div className="absolute top-1 right-1">{actions(item)}</div>
+                                            <button
+                                                type="button"
+                                                onClick={() => (item.type === 'file' ? setDetail(item) : openFolder(item))}
+                                                className="flex min-w-0 flex-col items-start gap-2 rounded text-left focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
+                                            >
+                                                <Icon className={cn('size-9', item.type === 'folder' ? 'text-primary' : 'text-muted')} />
+                                                <span className="w-full min-w-0">
+                                                    <span className="block truncate text-sm font-medium" title={item.name}>
+                                                        {item.name}
+                                                    </span>
+                                                    <span className="block truncate text-xs text-muted">
+                                                        {item.type === 'folder' ? 'Folder' : `${label} · ${formatBytes(item.size)}`}
+                                                    </span>
                                                 </span>
-                                                <span className="block truncate text-xs text-muted">
-                                                    {item.type === 'folder' ? 'Folder' : `${label} · ${formatBytes(item.size)}`}
-                                                </span>
-                                            </span>
-                                        </button>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    )}
-                </Card>
-            )}
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        )}
+                    </>
+                )}
+            </PageCard>
 
             <Modal
                 persistent

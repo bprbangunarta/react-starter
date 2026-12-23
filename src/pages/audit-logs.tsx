@@ -7,7 +7,7 @@ import { DialogBody, Modal } from '@/components/ui/dialog';
 import { FilterBar, SearchInput } from '@/components/ui/filter-bar';
 import { DataTable } from '@/components/ui/data-table';
 import type { Column } from '@/components/ui/data-table';
-import { Alert, Badge, Card, CardHeader } from '@/components/ui/misc';
+import { Alert, Badge, PageCard } from '@/components/ui/misc';
 import type { BadgeTone } from '@/components/ui/misc';
 import type { PageMeta } from '@/components/ui/pagination';
 import { Tip } from '@/components/ui/tooltip';
@@ -208,23 +208,20 @@ export default function AuditLogsIndex() {
 
     return (
         <>
-            <Card>
-                <CardHeader
-                    page
-                    title="Audit Logs"
-                    description="Catatan anti-rusak tentang siapa melakukan apa, kapan, dan dari mana"
-                    actions={
-                        <>
-                            <Button variant="outline" onClick={verify} disabled={verifying}>
-                                <ShieldCheck /> {verifying ? 'Memeriksa…' : 'Periksa'}
-                            </Button>
-                            <Button onClick={exportCsv}>
-                                <Download /> Ekspor
-                            </Button>
-                        </>
-                    }
-                />
-
+            <PageCard
+                title="Audit Logs"
+                description="Catatan anti-rusak tentang siapa melakukan apa, kapan, dan dari mana"
+                actions={
+                    <>
+                        <Button variant="outline" onClick={verify} disabled={verifying}>
+                            <ShieldCheck /> {verifying ? 'Memeriksa…' : 'Periksa'}
+                        </Button>
+                        <Button onClick={exportCsv}>
+                            <Download /> Ekspor
+                        </Button>
+                    </>
+                }
+            >
                 {verification && (
                     <Alert tone={verification.ok ? 'success' : 'danger'} icon={verification.ok ? <CheckCircle2 /> : <AlertTriangle />} className="m-2.5 mb-0">
                         {verification.ok
@@ -313,7 +310,7 @@ export default function AuditLogsIndex() {
                         onPerPage: (per_page) => visit({ per_page }),
                     }}
                 />
-            </Card>
+            </PageCard>
 
             <Modal
                 wide="xl"

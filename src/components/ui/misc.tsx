@@ -7,33 +7,39 @@ export function Card({ className, ...props }: React.ComponentProps<'div'>) {
     return <div className={cn('rounded-lg border border-line bg-surface', className)} {...props} />;
 }
 
-/**
- * Card parts: CardHeader, CardBody, and CardFooter only when the card has buttons.
- * `page` makes the header the page header: the title is the `h1` and the buttons line up like in `PageHeader`.
- */
-export function CardHeader({ title, description, actions, page = false }: { title: string; description?: string; actions?: ReactNode; page?: boolean }) {
-    const Title = page ? 'h1' : 'h2';
-
+/** Card parts: CardHeader, CardBody, and CardFooter only when the card has buttons. */
+export function CardHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
     return (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
             <div className="min-w-0">
-                <Title className="text-sm font-semibold">{title}</Title>
+                <h2 className="text-sm font-semibold">{title}</h2>
                 {description && <p className="text-xs text-muted">{description}</p>}
             </div>
-            {actions && (page ? <PageActions>{actions}</PageActions> : <div className="flex items-center gap-2">{actions}</div>)}
+            {actions && <div className="flex items-center gap-2">{actions}</div>}
         </div>
     );
 }
 
 /**
- * One width for the buttons of a page header. On a phone they fill the width in two equal columns, like the filters (a lone last button
- * spans both); from `sm` they sit at the right, each as wide as the longest label.
+ * The card every page lives in: the header holds the page title (`h1`), description and buttons, and the content goes inside.
+ * The buttons share one width. On a phone they fill the width in two equal columns, like the filters (a lone last button spans both).
  */
-function PageActions({ children }: { children: ReactNode }) {
+export function PageCard({ title, description, actions, children }: { title: string; description?: string; actions?: ReactNode; children: ReactNode }) {
     return (
-        <div className="grid w-full grid-cols-2 items-center gap-2 sm:w-auto sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none [&>:last-child:nth-child(odd)]:col-span-2 sm:[&>:last-child:nth-child(odd)]:col-span-1">
+        <Card>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
+                <div className="min-w-0">
+                    <h1 className="text-sm font-semibold">{title}</h1>
+                    {description && <p className="text-xs text-muted">{description}</p>}
+                </div>
+                {actions && (
+                    <div className="grid w-full grid-cols-2 items-center gap-2 sm:w-auto sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none [&>:last-child:nth-child(odd)]:col-span-2 sm:[&>:last-child:nth-child(odd)]:col-span-1">
+                        {actions}
+                    </div>
+                )}
+            </div>
             {children}
-        </div>
+        </Card>
     );
 }
 
@@ -72,18 +78,6 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
                     Coba lagi
                 </Button>
             )}
-        </div>
-    );
-}
-
-export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
-    return (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-                <h1 className="text-base font-semibold">{title}</h1>
-                {description && <p className="text-xs text-muted">{description}</p>}
-            </div>
-            {actions && <PageActions>{actions}</PageActions>}
         </div>
     );
 }
