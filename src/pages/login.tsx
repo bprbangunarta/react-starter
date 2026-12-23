@@ -26,6 +26,7 @@ export default function Login() {
             title="Masuk"
             description="Silakan masuk menggunakan akun Anda dengan email atau username dan kata sandi yang telah terdaftar."
             illustration="login"
+            logoAsTitle
         >
             <Card className="p-4">
                 <form
