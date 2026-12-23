@@ -325,7 +325,7 @@ export default function AuditLogsIndex() {
                             <dl className="divide-y divide-line overflow-hidden rounded-md border border-line">
                                 {(
                                     [
-                                        ['Waktu', selected.at],
+                                        ['Waktu', formatDateTime(selected.at)],
                                         ['Pengguna', [selected.user, selected.username].filter(Boolean).join(' · ') || 'Sistem'],
                                         [
                                             'Data',

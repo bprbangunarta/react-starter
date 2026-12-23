@@ -2,7 +2,9 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
-## [Belum dirilis]
+## [1.2.0] - 2026-12-23
+
+Header halaman di dalam kartu, halaman Pengaturan, dan halaman masuk yang baru.
 
 ### Ditambahkan
 
@@ -19,9 +21,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - Aturan baru: baris di card form selalu penuh selebar wadahnya; contoh isian di UI Guideline disesuaikan.
 - UI Guideline, kartu Isian: tiap kelompok diberi pita judul selebar kartu.
 - Dua ilustrasi baru, `empty` dan `maintenance` (total lima); versi aplikasi tampil di bawah nama pada logo sidebar.
-- Top bar: garis pemisah antara lonceng notifikasi dan menu akun. 
+- Top bar: garis pemisah antara lonceng notifikasi dan menu akun.
 - Dialog diperlebar: bawaan 540px (dari 360px), `wide` 720px, konfirmasi 450px.
 - Dialog (`Modal` dan `ConfirmDialog`) muncul di bagian atas layar, tidak lagi di tengah.
+- Detail entri Audit Logs: waktu tampil seperti di tabel, bukan teks ISO mentah.
 - Audit Logs: tombol menjadi "Periksa" dan "Ekspor".
 - `DatePicker`: tanggal bisa diketik langsung dengan format `DD/MM/YYYY`, tidak perlu mundur bulan demi bulan; kalender tetap tersedia lewat ikon di kanan. Tanggal yang tidak ada atau di luar rentang diberi pesan dan tidak dikirim.
 
