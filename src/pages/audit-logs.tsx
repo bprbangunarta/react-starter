@@ -316,7 +316,7 @@ export default function AuditLogsIndex() {
             </Card>
 
             <Modal
-                wide
+                wide="xl"
                 open={selected !== null}
                 onOpenChange={(open) => !open && setSelected(null)}
                 title={selected ? `Entri #${selected.id}` : 'Entri'}
@@ -353,7 +353,6 @@ export default function AuditLogsIndex() {
 
                             {(selected.old || selected.new) && (
                                 <div className="mt-3 overflow-hidden rounded-md border border-line">
-                                    <h3 className="border-b border-line px-3 py-1.5 text-xs font-semibold">Perubahan data</h3>
                                     <DataTable
                                         bare
                                         dense
