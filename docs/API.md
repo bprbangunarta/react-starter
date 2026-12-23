@@ -70,6 +70,19 @@ Kejadian audit: `auth.password_expired`, `auth.password_expired_changed`, `auth.
 
 Kode pemulihan: 8 kode berbentuk `xxxxx-xxxxx`, sekali pakai, hanya ditampilkan saat MFA diaktifkan.
 
+## Pengaturan
+
+| Metode | URL | Isi / hasil |
+|---|---|---|
+| GET | `/settings` | `{ identity: {app_name,tagline,full_name,description}, images: {logo,favicon,thumbnail}, environment, services: [{id,name,address}] }`; gambar `null` = bawaan |
+| PUT | `/settings/identity` | `{ app_name, tagline, full_name, description }` (maks. 40, 60, 100, 300 karakter, semua wajib) → `{ message }`; 422 per kolom |
+| POST | `/settings/images/{logo\|favicon\|thumbnail}` | `multipart/form-data` berisi `image` (logo dan thumbnail PNG/JPG/WebP maks. 2 MB; favicon PNG/WebP maks. 512 KB) → `{ message }`; 422 `errors.image` |
+| DELETE | `/settings/images/{kind}` | kembali ke bawaan → `{ message }` |
+| POST | `/settings/services/{id}/test` | `{ status: 'up'\|'down', latency_ms, note }` |
+
+Semua endpoint ini khusus administrator; server memeriksa hak akses, mencatat perubahan dan pengujian ke audit log, dan tidak mengirim kredensial layanan ke layar.
+Contoh ini menyimpan data saja: nama di sidebar dan favicon di tab tetap dari `src/lib/brand.ts` (`npm run rebrand`).
+
 ## Notifikasi
 
 | Metode | URL | Hasil |

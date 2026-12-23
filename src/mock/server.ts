@@ -6,6 +6,7 @@ import { HttpError } from '@/lib/http';
 import type { Method, Params } from '@/lib/http';
 import { record, seed, verify } from '@/mock/audit';
 import type { NewEntry } from '@/mock/audit';
+import { settingsRoute } from '@/mock/settings';
 import { otpauthUri, randomBase32, randomCode, recoveryCodes, verifyTotp } from '@/mock/crypto';
 import { loadDb, saveDb } from '@/mock/db';
 import type { AuditEntry, Db, MockNotification, MockUser } from '@/mock/db';
@@ -450,6 +451,10 @@ async function route(method: Method, url: string, body: Body, params: Params): P
 
     // --- everything below needs a signed-in user
     const user = currentUser(db);
+
+    if (url === '/settings' || url.startsWith('/settings/')) {
+        return settingsRoute(db, user, method, url, body);
+    }
 
     if (method === 'GET' && url === '/profile') {
         return {

@@ -14,6 +14,7 @@ const AuditLogs = lazy(() => import('@/pages/audit-logs'));
 const Profile = lazy(() => import('@/pages/profile'));
 const UiGuideline = lazy(() => import('@/pages/ui-guideline'));
 const FileManage = lazy(() => import('@/pages/file-manage'));
+const Settings = lazy(() => import('@/pages/settings'));
 
 /** Signed-in pages only. Everyone else goes to the sign-in page. */
 function RequireAuth() {
@@ -41,6 +42,7 @@ export default function App() {
                             <Route path="/audit-logs" element={<AuditLogs />} />
                             <Route path="/ui-guideline" element={<UiGuideline />} />
                             <Route path="/file-manage" element={<FileManage />} />
+                            <Route path="/settings" element={<Settings />} />
                         </Route>
                     </Route>
                     <Route path="/ui-guideline/errors/:status" element={<ErrorPreview />} />

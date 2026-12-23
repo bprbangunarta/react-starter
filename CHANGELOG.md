@@ -4,6 +4,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 ## [Belum dirilis]
 
+### Ditambahkan
+
+- Menu **Pengaturan** (`/settings`): identitas aplikasi, logo/favicon/thumbnail, dan status layanan yang bisa diuji (data tiruan).
+
 ### Diubah
 
 - Semua halaman berada dalam satu kartu: judul, keterangan, dan tombol di header, isinya di dalam (`PageCard`, menggantikan `PageHeader`).
