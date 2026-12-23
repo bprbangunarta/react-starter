@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { http, HttpError } from '@/lib/http';
+import type { Permission, Role } from '@/lib/permissions';
 
 export type AuthUser = { id: number; name: string; username: string; email: string; avatar_url: string | null };
 
@@ -19,6 +20,9 @@ export type Notifications = { unread: number; items: Notification[] };
 
 export type Me = {
     user: AuthUser;
+    role: Role;
+    /** What the signed-in role may do (see lib/permissions). */
+    permissions: Permission[];
     security: { enabled: boolean; method: 'totp' | 'email' | null };
     notifications: Notifications;
     /** Minutes of idle time the server allows (used by IdleTimeout). */

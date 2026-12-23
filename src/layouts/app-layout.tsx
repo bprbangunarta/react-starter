@@ -89,9 +89,25 @@ export function SubMenu({ label, icon: Icon, children, onNavigate }: { label: st
 }
 
 function Sidebar({ onNavigate }: { onNavigate: () => void }) {
+    const granted = useSession().me?.permissions ?? [];
+    const allowed = (item: MenuLinkItem) => !item.permission || granted.includes(item.permission);
+    // A parent or a section with nothing left to show goes away with its children.
+    const sections = MENU.map((section) => ({
+        ...section,
+        items: section.items.flatMap<(typeof section.items)[number]>((item) => {
+            if (!('children' in item)) {
+                return allowed(item) ? [item] : [];
+            }
+
+            const children = item.children.filter(allowed);
+
+            return children.length ? [{ ...item, children }] : [];
+        }),
+    })).filter((section) => section.items.length > 0);
+
     return (
         <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-2" aria-label="Menu utama">
-            {MENU.map((section, index) => (
+            {sections.map((section, index) => (
                 <div key={section.label ?? index} className="flex flex-col gap-0.5">
                     {section.label && <p className="mt-2 px-2.5 pb-0.5 text-2xs font-semibold tracking-wide text-muted/80 uppercase">{section.label}</p>}
                     {section.items.map((item) =>

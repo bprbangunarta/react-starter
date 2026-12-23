@@ -14,6 +14,43 @@ async function rejection(promise: Promise<unknown>): Promise<HttpError> {
     throw new Error('Expected the request to fail');
 }
 
+describe('mock server: users and roles', () => {
+    const signIn = (username: string, password = 'password') => post('/login', { username, password });
+    const get = (url: string, params: Record<string, string> = {}) => handleMock('GET', url, undefined, params);
+
+    beforeEach(async () => {
+        localStorage.clear();
+        await post('/logout');
+    });
+
+    it('refuses an operator the user and settings endpoints, and records it', async () => {
+        await signIn('rina');
+
+        expect((await rejection(get('/users'))).status).toBe(403);
+        expect((await rejection(get('/settings'))).status).toBe(403);
+        expect(JSON.stringify(await get('/audit-logs', { search: 'access.denied' }))).toContain('access.denied');
+    });
+
+    it('does not let an inactive account sign in', async () => {
+        expect((await rejection(signIn('sari'))).status).toBe(422);
+    });
+
+    it('makes a new user change the initial password, and never returns passwords', async () => {
+        await signIn('admin');
+        await post('/users', { name: 'Dina', username: 'dina', email: 'dina@example.com', role: 'viewer', password: 'sementara1' });
+
+        expect(JSON.stringify(await get('/users', { search: 'dina' }))).not.toContain('sementara1');
+        await expect(signIn('dina', 'sementara1')).resolves.toMatchObject({ password_expired: true });
+    });
+
+    it('keeps the administrator from locking themselves out', async () => {
+        await signIn('admin');
+        const change = { name: 'Administrator', email: 'admin@example.com', role: 'viewer', active: true };
+
+        expect((await rejection(handleMock('PUT', '/users/1', change, {}))).status).toBe(422);
+    });
+});
+
 describe('mock server: sign-in and password rules', () => {
     beforeEach(async () => {
         await post('/logout');

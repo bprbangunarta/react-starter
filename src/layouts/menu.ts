@@ -1,5 +1,6 @@
-import { FolderOpen, LayoutDashboard, Palette, ScrollText, Settings } from 'lucide-react';
+import { FolderOpen, LayoutDashboard, Palette, ScrollText, Settings, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import type { Permission } from '@/lib/permissions';
 
 export type MenuLinkItem = {
     label: string;
@@ -7,6 +8,8 @@ export type MenuLinkItem = {
     /** Submenu entries have no icon; they get a dot. */
     icon?: LucideIcon;
     end?: boolean;
+    /** Shown only to roles that have it. */
+    permission?: Permission;
 };
 
 /** A link, or a parent with submenu links. */
@@ -25,10 +28,11 @@ export const MENU: { label?: string; items: MenuItem[] }[] = [
     {
         label: 'Sistem',
         items: [
-            { label: 'Audit Logs', to: '/audit-logs', icon: ScrollText },
+            { label: 'Pengguna', to: '/users', icon: Users, permission: 'users.manage' },
+            { label: 'Audit Logs', to: '/audit-logs', icon: ScrollText, permission: 'audit.view' },
             { label: 'UI Guideline', to: '/ui-guideline', icon: Palette },
             { label: 'File Manage', to: '/file-manage', icon: FolderOpen },
-            { label: 'Pengaturan', to: '/settings', icon: Settings },
+            { label: 'Pengaturan', to: '/settings', icon: Settings, permission: 'settings.manage' },
         ],
     },
 ];

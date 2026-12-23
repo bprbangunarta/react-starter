@@ -18,7 +18,7 @@ import { useResource } from '@/lib/resource';
 import { useTitle } from '@/lib/title';
 
 type ProfileData = {
-    account: { name: string; username: string | null; email: string };
+    account: { name: string; username: string | null; email: string; role: string };
     twoFactor: { method: 'totp' | 'email' | null; emailAvailable: boolean; recoveryRemaining: number };
 };
 
@@ -233,6 +233,7 @@ export default function Profile() {
                                     <Detail label="Nama">{account.name}</Detail>
                                     <Detail label="Nama pengguna">{account.username}</Detail>
                                     <Detail label="Email">{account.email}</Detail>
+                                    <Detail label="Peran">{account.role}</Detail>
                                 </dl>
                             </CardBody>
                         </Card>

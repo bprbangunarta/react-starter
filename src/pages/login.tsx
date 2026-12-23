@@ -86,7 +86,8 @@ export default function Login() {
                     <span>
                         Data tiruan: masuk dengan <code className="rounded bg-canvas px-1">admin</code> /{' '}
                         <code className="rounded bg-canvas px-1">password</code>. Coba juga <code className="rounded bg-canvas px-1">kadaluarsa</code> /{' '}
-                        <code className="rounded bg-canvas px-1">password</code> (kata sandinya sudah lewat 30 hari).
+                        <code className="rounded bg-canvas px-1">password</code> (kata sandinya sudah lewat 30 hari) dan{' '}
+                        <code className="rounded bg-canvas px-1">rina</code> (Operator, menunya lebih sedikit).
                     </span>
                 </p>
             )}

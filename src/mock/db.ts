@@ -1,4 +1,6 @@
 /** The fake database: one JSON document in localStorage, so a reload keeps your changes. Clear it in the browser to start over. */
+import type { Role } from '@/lib/permissions';
+
 export type MockUser = {
     id: number;
     name: string;
@@ -7,6 +9,9 @@ export type MockUser = {
     password: string;
     /** Profile photo as a data URL (the mock keeps it in localStorage), or null. */
     avatar_url: string | null;
+    role: Role;
+    /** An inactive account can't sign in. */
+    active: boolean;
     /** When the password was last set (ISO). The policy compares it with today. */
     password_changed_at: string;
     /** Earlier passwords that can't be reused. The mock stores them as text; a real backend stores hashes. */
@@ -77,7 +82,7 @@ export type Db = {
     session: Session;
 };
 
-const KEY = 'starterkit.db.v4';
+const KEY = 'starterkit.db.v5';
 
 let cache: Db | null = null;
 

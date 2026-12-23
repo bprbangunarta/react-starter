@@ -3,9 +3,12 @@
  * Delete this folder and set USE_MOCK to false in lib/http.ts once the real API answers the same URLs.
  */
 import { HttpError } from '@/lib/http';
+import { ROLES, can } from '@/lib/permissions';
+import type { Permission } from '@/lib/permissions';
 import type { Method, Params } from '@/lib/http';
 import { record, seed, verify } from '@/mock/audit';
 import type { NewEntry } from '@/mock/audit';
+import { usersRoute } from '@/mock/users';
 import { branding, settingsRoute } from '@/mock/settings';
 import { otpauthUri, randomBase32, randomCode, recoveryCodes, verifyTotp } from '@/mock/crypto';
 import { loadDb, saveDb } from '@/mock/db';
@@ -19,6 +22,12 @@ const PASSWORD_HISTORY = 5;
 const DAY_MS = 24 * 3600 * 1000;
 /** Idle minutes before the session ends (the screen warns a minute earlier). Lower it to try the warning. */
 const IDLE_MINUTES = 30;
+/** Paths that need a permission; everything else is open to any signed-in user. */
+const PROTECTED: [string, Permission][] = [
+    ['/users', 'users.manage'],
+    ['/audit-logs', 'audit.view'],
+    ['/settings', 'settings.manage'],
+];
 const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
 
@@ -59,6 +68,8 @@ async function database(): Promise<Db> {
                 email: 'admin@example.com',
                 password: 'password',
                 avatar_url: null,
+                role: 'admin',
+                active: true,
                 password_changed_at: new Date(now - 5 * DAY_MS).toISOString(),
                 password_history: [],
                 mfa_method: null,
@@ -73,12 +84,36 @@ async function database(): Promise<Db> {
                 email: 'kadaluarsa@example.com',
                 password: 'password',
                 avatar_url: null,
+                role: 'admin',
+                active: true,
                 password_changed_at: new Date(now - 45 * DAY_MS).toISOString(),
                 password_history: [],
                 mfa_method: null,
                 mfa_secret: null,
                 recovery_codes: [],
             },
+            // The other names in the sample audit log, one per role.
+            ...(
+                [
+                    [3, 'Rina Wulandari', 'rina', 'operator', true],
+                    [4, 'Budi Santoso', 'budi', 'viewer', true],
+                    [5, 'Sari Dewi', 'sari', 'viewer', false],
+                ] as const
+            ).map(([id, name, username, role, active]) => ({
+                id,
+                name,
+                username,
+                email: `${username}@example.com`,
+                password: 'password',
+                avatar_url: null,
+                role,
+                active,
+                password_changed_at: new Date(now - 5 * DAY_MS).toISOString(),
+                password_history: [],
+                mfa_method: null,
+                mfa_secret: null,
+                recovery_codes: [],
+            })),
         ],
         audit: [],
         notifications: [
@@ -95,7 +130,7 @@ async function database(): Promise<Db> {
 }
 
 function currentUser(db: Db): MockUser {
-    const user = db.users.find((u) => u.id === db.session.userId);
+    const user = db.users.find((u) => u.id === db.session.userId && u.active);
 
     if (!user) {
         throw new HttpError(401, 'Silakan masuk.');
@@ -150,6 +185,8 @@ const str = (value: unknown): string => (typeof value === 'string' ? value : '')
 function me(db: Db, user: MockUser) {
     return {
         user: { id: user.id, name: user.name, username: user.username, email: user.email, avatar_url: user.avatar_url },
+        role: user.role,
+        permissions: [...ROLES[user.role].permissions],
         security: { enabled: true, method: user.mfa_method },
         // The mock never ends a session itself; it only tells the screen how much idle time is allowed.
         session: { idle_minutes: IDLE_MINUTES },
@@ -241,6 +278,20 @@ async function route(method: Method, url: string, body: Body, params: Params): P
             });
             saveDb(db);
             invalid('username', 'Nama pengguna atau kata sandi salah.');
+        }
+
+        if (!user.active) {
+            await audit(db, user, {
+                module: 'auth',
+                event: 'auth.login_failed',
+                action: 'login_failed',
+                outcome: 'failure',
+                subject: user.username,
+                context: { reason: 'Akun nonaktif' },
+                url: '/login',
+            });
+            saveDb(db);
+            invalid('username', 'Akun ini dinonaktifkan. Hubungi administrator.');
         }
 
         s.attempts = 0;
@@ -456,13 +507,33 @@ async function route(method: Method, url: string, body: Body, params: Params): P
     // --- everything below needs a signed-in user
     const user = currentUser(db);
 
+    const needed = PROTECTED.find(([path]) => url === path || url.startsWith(`${path}/`))?.[1];
+
+    if (needed && !can(user.role, needed)) {
+        await audit(db, user, {
+            module: 'access',
+            event: 'access.denied',
+            action: 'denied',
+            outcome: 'denied',
+            subject: `${method} ${url}`,
+            method,
+            url,
+        });
+        saveDb(db);
+        throw new HttpError(403, 'Anda tidak diizinkan melakukan ini.');
+    }
+
+    if (url === '/users' || url.startsWith('/users/')) {
+        return usersRoute(db, user, method, url, body, params);
+    }
+
     if (url === '/settings' || url.startsWith('/settings/')) {
         return settingsRoute(db, user, method, url, body);
     }
 
     if (method === 'GET' && url === '/profile') {
         return {
-            account: { name: user.name, username: user.username, email: user.email },
+            account: { name: user.name, username: user.username, email: user.email, role: ROLES[user.role].label },
             twoFactor: { method: user.mfa_method, emailAvailable: true, recoveryRemaining: user.recovery_codes.length },
         };
     }

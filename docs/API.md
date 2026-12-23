@@ -70,6 +70,18 @@ Kejadian audit: `auth.password_expired`, `auth.password_expired_changed`, `auth.
 
 Kode pemulihan: 8 kode berbentuk `xxxxx-xxxxx`, sekali pakai, hanya ditampilkan saat MFA diaktifkan.
 
+## Pengguna dan peran
+
+`/me` juga mengirim `role` dan `permissions` (`users.manage`, `audit.view`, `settings.manage`; daftar di `src/lib/permissions.ts`). Layar memakainya untuk
+menyembunyikan menu dan halaman; **server wajib memeriksa hak akses di setiap permintaan**, menjawab 403, dan mencatat penolakan ke audit log.
+Akun nonaktif tidak bisa masuk dan sesinya berakhir.
+
+| Metode | URL | Isi / hasil |
+|---|---|---|
+| GET | `/users?search&role&status&sort&direction&page&per_page` | `{ data: [{id,name,username,email,role,active}], meta }`; `sort` ∈ `name`, `username`, `email`, `role`, `active`; `status` ∈ `active`, `inactive`. Tidak pernah mengirim kata sandi atau rahasia |
+| POST | `/users` | `{ name, username, email, role, password }` → `{ message }`; 422 per kolom. Kata sandi awal wajib diganti saat masuk pertama |
+| PUT | `/users/{id}` | `{ name, email, role, active }` → `{ message }`. Akun sendiri tidak boleh diubah perannya atau dinonaktifkan |
+
 ## Pengaturan
 
 | Metode | URL | Isi / hasil |
