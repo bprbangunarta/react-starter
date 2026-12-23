@@ -136,9 +136,14 @@ export default function UiGuideline() {
                 title="UI Guideline"
                 description="Acuan komponen dan token. Tampilan baru harus terlihat sama dengan ini"
                 actions={
-                    <Button variant="outline" onClick={() => toast.success('Contoh toast sukses')}>
-                        Coba toast
-                    </Button>
+                    <>
+                        <Button variant="outline" onClick={() => toast.success('Contoh toast sukses')}>
+                            Coba toast
+                        </Button>
+                        <Button variant="outline" onClick={() => toast.success('Contoh toast di bawah', { position: 'bottom-center' })}>
+                            Toast di bawah
+                        </Button>
+                    </>
                 }
             >
                 <div className="flex flex-col gap-3 p-3">

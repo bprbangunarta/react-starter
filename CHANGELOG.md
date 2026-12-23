@@ -8,6 +8,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 - Semua halaman berada dalam satu kartu: judul, keterangan, dan tombol di header, isinya di dalam (`PageCard`, menggantikan `PageHeader`).
 - Detail entri Audit Logs: dialog lebih lebar, kolom label berlatar abu, dan contoh data perubahan yang lebih lengkap (data tiruan di peramban dibuat ulang).
+- UI Guideline: tombol contoh toast di bagian bawah layar.
 - Top bar: garis pemisah antara lonceng notifikasi dan menu akun. Sidebar: versi aplikasi di bagian bawah, di bawah garis.
 - Dialog diperlebar: bawaan 540px (dari 360px), `wide` 720px, konfirmasi 450px.
 - Dialog (`Modal` dan `ConfirmDialog`) muncul di bagian atas layar, tidak lagi di tengah.
