@@ -1,6 +1,6 @@
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { DropdownContent, DropdownItem, DropdownLabel, DropdownMenu, DropdownTrigger } from '@/components/ui/dropdown';
+import { DropdownContent, DropdownItem, DropdownMenu, DropdownTrigger } from '@/components/ui/dropdown';
 import { Tip } from '@/components/ui/tooltip';
 import { setTheme, useTheme } from '@/lib/theme';
 import type { ThemeChoice } from '@/lib/theme';
@@ -25,7 +25,6 @@ export function ThemeMenu() {
                 </DropdownTrigger>
             </Tip>
             <DropdownContent>
-                <DropdownLabel>Tema</DropdownLabel>
                 {OPTIONS.map(({ value, label, icon: Icon }) => (
                     <DropdownItem key={value} icon={<Icon />} onSelect={() => setTheme(value)} aria-current={choice === value}>
                         {label}

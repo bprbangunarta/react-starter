@@ -83,7 +83,7 @@ export function SubMenu({ label, icon: Icon, children, onNavigate }: { label: st
 
 function Sidebar({ onNavigate }: { onNavigate: () => void }) {
     return (
-        <nav className="flex flex-col gap-0.5 overflow-y-auto p-2" aria-label="Menu utama">
+        <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-2" aria-label="Menu utama">
             {MENU.map((section, index) => (
                 <div key={section.label ?? index} className="flex flex-col gap-0.5">
                     {section.label && <p className="mt-2 px-2.5 pb-0.5 text-2xs font-semibold tracking-wide text-muted/80 uppercase">{section.label}</p>}
@@ -100,6 +100,10 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
             ))}
         </nav>
     );
+}
+
+function Version() {
+    return <p className="shrink-0 border-t border-line px-4 py-2 text-2xs text-muted">Versi {__APP_VERSION__}</p>;
 }
 
 /** Frame of every signed-in page: sidebar, top bar (notifications, account menu), two-factor reminder. */
@@ -137,6 +141,7 @@ export default function AppLayout() {
                         <Brand />
                     </div>
                     <Sidebar onNavigate={() => undefined} />
+                    <Version />
                 </aside>
 
                 <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -145,9 +150,9 @@ export default function AppLayout() {
                         <Dialog.Content
                             aria-describedby={undefined}
                             {...restoreFocus}
-                            className="motion-slide-left fixed inset-y-0 left-0 z-40 w-64 bg-surface shadow-xl focus:outline-none lg:hidden"
+                            className="motion-slide-left fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-surface shadow-xl focus:outline-none lg:hidden"
                         >
-                            <div className="flex h-12 items-center justify-between border-b border-line px-4">
+                            <div className="flex h-12 shrink-0 items-center justify-between border-b border-line px-4">
                                 <Dialog.Title className="sr-only">Menu navigasi</Dialog.Title>
                                 <Brand onNavigate={() => setMobileOpen(false)} />
                                 <Dialog.Close asChild>
@@ -157,6 +162,7 @@ export default function AppLayout() {
                                 </Dialog.Close>
                             </div>
                             <Sidebar onNavigate={() => setMobileOpen(false)} />
+                            <Version />
                         </Dialog.Content>
                     </Dialog.Portal>
                 </Dialog.Root>
@@ -170,6 +176,7 @@ export default function AppLayout() {
                         <div className="flex items-center gap-1">
                             <ThemeMenu />
                             <NotificationBell />
+                            <span aria-hidden className="mx-1 h-5 w-px bg-line" />
                             <DropdownMenu>
                                 <DropdownTrigger asChild>
                                     <button type="button" className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-canvas">

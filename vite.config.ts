@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { loadEnv } from 'vite';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import pkg from './package.json' with { type: 'json' };
 
 /**
  * Search-engine access. This is an internal admin app, so by default it is closed to crawlers: a `noindex` meta tag in the
@@ -42,6 +43,8 @@ export default defineConfig(({ mode }) => {
                 },
             },
         },
+        // Shown at the bottom of the sidebar; package.json is the only place the version is written.
+        define: { __APP_VERSION__: JSON.stringify(pkg.version) },
         test: { environment: 'jsdom', setupFiles: ['./src/test/setup.ts'], css: false },
         plugins: [react(), tailwindcss(), indexing(allowIndexing)],
         resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
