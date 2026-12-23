@@ -24,11 +24,11 @@ import { cn } from '@/lib/utils';
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
     return (
         <Link to="/" onClick={onNavigate} className="flex items-center gap-2 text-sm font-semibold">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-on-primary">{APP_INITIAL}</span>
-            {/* Two lines of 1rem each: together as tall as the logo. */}
-            <span className="flex min-w-0 flex-col">
-                <span className="truncate leading-4">{APP_NAME}</span>
-                <span className="text-2xs leading-4 font-normal text-muted">Versi {__APP_VERSION__}</span>
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-on-primary">{APP_INITIAL}</span>
+            {/* Trimmed to the letters, so the top of the name and the baseline of the version meet the edges of the logo. */}
+            <span className="flex h-7 min-w-0 flex-col justify-between">
+                <span className="overflow-x-clip text-ellipsis whitespace-nowrap leading-none [text-box:trim-both_cap_alphabetic]">{APP_NAME}</span>
+                <span className="text-2xs leading-none font-normal text-muted [text-box:trim-both_cap_alphabetic]">Versi {__APP_VERSION__}</span>
             </span>
         </Link>
     );
