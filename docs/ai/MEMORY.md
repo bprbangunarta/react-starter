@@ -47,7 +47,7 @@ pekerjaan tertunda di [BACKLOG](BACKLOG.md), kondisi terkini di [STATE](STATE.md
 - **ESLint 9, bukan 10:** `eslint-plugin-jsx-a11y` belum mendukung ESLint 10. Naikkan hanya bila plugin itu sudah mendukung.
 - Aturan ESLint `react-hooks/set-state-in-effect` dan `jsx-a11y/no-autofocus` sengaja dimatikan (alasan ada di `eslint.config.js`); jangan diaktifkan ulang tanpa alasan.
 - Info (biru, hue 250) sengaja terpisah dari warna utama supaya tidak bentrok setelah rebranding.
-- Kunci demo localStorage `starterkit.db.v3`; naikkan versinya bila bentuk data tiruan berubah.
+- Kunci demo localStorage `starterkit.db.v4`; naikkan versinya bila bentuk data tiruan berubah.
 - Mock menyimpan kata sandi sebagai teks **hanya untuk demo**; backend asli wajib hash.
 
 ## Jebakan yang sudah diketahui

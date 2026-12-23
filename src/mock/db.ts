@@ -69,7 +69,7 @@ export type Db = {
     session: Session;
 };
 
-const KEY = 'starterkit.db.v3';
+const KEY = 'starterkit.db.v4';
 
 let cache: Db | null = null;
 

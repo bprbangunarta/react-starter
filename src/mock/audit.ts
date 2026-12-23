@@ -176,8 +176,24 @@ export async function seed(db: Db): Promise<void> {
                 subject,
                 method: updated ? 'PUT' : 'POST',
                 url: `/records/${id}`,
-                old: updated ? { status: 'draft', owner: pick(people).user } : null,
-                new: { status: updated ? 'published' : 'draft', owner: pick(people).user },
+                old: updated
+                    ? {
+                          judul: `${subject} (draf)`,
+                          status: 'draft',
+                          penanggung_jawab: pick(people).user,
+                          anggaran: 12_500_000,
+                          tenggat: '2026-12-15',
+                          catatan: null,
+                      }
+                    : null,
+                new: {
+                    judul: subject,
+                    status: updated ? 'published' : 'draft',
+                    penanggung_jawab: pick(people).user,
+                    anggaran: updated ? 15_000_000 : 12_500_000,
+                    tenggat: updated ? '2027-01-31' : '2026-12-15',
+                    catatan: updated ? 'Disetujui setelah revisi' : null,
+                },
             });
         } else if (roll < 0.84) {
             entries.push({

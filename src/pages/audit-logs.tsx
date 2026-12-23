@@ -7,7 +7,7 @@ import { DialogBody, Modal } from '@/components/ui/dialog';
 import { FilterBar, SearchInput } from '@/components/ui/filter-bar';
 import { DataTable } from '@/components/ui/data-table';
 import type { Column } from '@/components/ui/data-table';
-import { Alert, Badge, PageHeader } from '@/components/ui/misc';
+import { Alert, Badge, Card, CardHeader } from '@/components/ui/misc';
 import type { BadgeTone } from '@/components/ui/misc';
 import type { PageMeta } from '@/components/ui/pagination';
 import { Tip } from '@/components/ui/tooltip';
@@ -208,108 +208,112 @@ export default function AuditLogsIndex() {
 
     return (
         <>
-            <PageHeader
-                title="Audit Logs"
-                description="Catatan anti-rusak tentang siapa melakukan apa, kapan, dan dari mana"
-                actions={
-                    <>
-                        <Button variant="outline" onClick={verify} disabled={verifying}>
-                            <ShieldCheck /> {verifying ? 'Memeriksa…' : 'Periksa integritas'}
-                        </Button>
-                        <Button onClick={exportCsv}>
-                            <Download /> Ekspor CSV
-                        </Button>
-                    </>
-                }
-            />
-
-            {verification && (
-                <Alert tone={verification.ok ? 'success' : 'danger'} icon={verification.ok ? <CheckCircle2 /> : <AlertTriangle />} className="mb-3">
-                    {verification.ok
-                        ? `Rantai utuh: ${verification.checked} entri terverifikasi.`
-                        : `Rantai terputus di entri #${verification.broken_at}. ${verification.reason}`}
-                </Alert>
-            )}
-
-            <DataTable
-                rows={logs.data}
-                rowKey={(r) => r.id}
-                loading={loading}
-                error={error}
-                onRetry={() => visit({})}
-                toolbar={
-                    <FilterBar
-                        search={<SearchInput value={search} onChange={onSearch} placeholder="Cari pengguna, kejadian, data, IP…" label="Cari audit log" />}
-                    >
-                        <div className="w-full sm:w-60">
-                            <DateRangePicker
-                                value={{ from: filters.from ?? '', to: filters.to ?? '' }}
-                                min={MIN_DATE}
-                                clearable
-                                placeholder="Rentang tanggal"
-                                aria-label="Rentang tanggal"
-                                onChange={(span) => visit({ from: iso(span.from), to: iso(span.to) })}
-                            />
-                        </div>
-                        <Combobox
-                            className="w-full sm:w-40"
-                            clearable
-                            placeholder="Modul"
-                            aria-label="Filter modul"
-                            options={modules.map((m) => ({
-                                value: m,
-                                label: m,
-                            }))}
-                            value={filters.module}
-                            onChange={(v) => visit({ module: v })}
-                        />
-                        <Combobox
-                            className="w-full sm:w-32"
-                            clearable
-                            searchable={false}
-                            placeholder="Hasil"
-                            aria-label="Filter hasil"
-                            options={OUTCOMES}
-                            value={filters.outcome}
-                            onChange={(v) => visit({ outcome: v as Filters['outcome'] })}
-                        />
-                        {canReset && (
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() =>
-                                    clear({
-                                        module: null,
-                                        outcome: null,
-                                        from: null,
-                                        to: null,
-                                    })
-                                }
-                            >
-                                <X /> Atur ulang
+            <Card>
+                <CardHeader
+                    page
+                    title="Audit Logs"
+                    description="Catatan anti-rusak tentang siapa melakukan apa, kapan, dan dari mana"
+                    actions={
+                        <>
+                            <Button variant="outline" onClick={verify} disabled={verifying}>
+                                <ShieldCheck /> {verifying ? 'Memeriksa…' : 'Periksa'}
                             </Button>
-                        )}
-                    </FilterBar>
-                }
-                columns={columns}
-                sort={{
-                    sort: filters.sort,
-                    direction: filters.direction,
-                    onSort: (column) =>
-                        visit({ sort: column as SortKey, direction: filters.sort === column ? (filters.direction === 'asc' ? 'desc' : 'asc') : 'asc' }),
-                }}
-                empty={{
-                    icon: <ScrollText />,
-                    title: hasFilters ? 'Tidak ada entri yang cocok dengan filter' : 'Belum ada entri',
-                }}
-                pagination={{
-                    meta: logs,
-                    perPage: filters.per_page,
-                    options: [10, 25, 50],
-                    onPage: (page) => visit({ page }),
-                    onPerPage: (per_page) => visit({ per_page }),
-                }}
-            />
+                            <Button onClick={exportCsv}>
+                                <Download /> Ekspor
+                            </Button>
+                        </>
+                    }
+                />
+
+                {verification && (
+                    <Alert tone={verification.ok ? 'success' : 'danger'} icon={verification.ok ? <CheckCircle2 /> : <AlertTriangle />} className="m-2.5 mb-0">
+                        {verification.ok
+                            ? `Rantai utuh: ${verification.checked} entri terverifikasi.`
+                            : `Rantai terputus di entri #${verification.broken_at}. ${verification.reason}`}
+                    </Alert>
+                )}
+
+                <DataTable
+                    bare
+                    rows={logs.data}
+                    rowKey={(r) => r.id}
+                    loading={loading}
+                    error={error}
+                    onRetry={() => visit({})}
+                    toolbar={
+                        <FilterBar
+                            search={<SearchInput value={search} onChange={onSearch} placeholder="Cari pengguna, kejadian, data, IP…" label="Cari audit log" />}
+                        >
+                            <div className="w-full sm:w-60">
+                                <DateRangePicker
+                                    value={{ from: filters.from ?? '', to: filters.to ?? '' }}
+                                    min={MIN_DATE}
+                                    clearable
+                                    placeholder="Rentang tanggal"
+                                    aria-label="Rentang tanggal"
+                                    onChange={(span) => visit({ from: iso(span.from), to: iso(span.to) })}
+                                />
+                            </div>
+                            <Combobox
+                                className="w-full sm:w-40"
+                                clearable
+                                placeholder="Modul"
+                                aria-label="Filter modul"
+                                options={modules.map((m) => ({
+                                    value: m,
+                                    label: m,
+                                }))}
+                                value={filters.module}
+                                onChange={(v) => visit({ module: v })}
+                            />
+                            <Combobox
+                                className="w-full sm:w-32"
+                                clearable
+                                searchable={false}
+                                placeholder="Hasil"
+                                aria-label="Filter hasil"
+                                options={OUTCOMES}
+                                value={filters.outcome}
+                                onChange={(v) => visit({ outcome: v as Filters['outcome'] })}
+                            />
+                            {canReset && (
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() =>
+                                        clear({
+                                            module: null,
+                                            outcome: null,
+                                            from: null,
+                                            to: null,
+                                        })
+                                    }
+                                >
+                                    <X /> Atur ulang
+                                </Button>
+                            )}
+                        </FilterBar>
+                    }
+                    columns={columns}
+                    sort={{
+                        sort: filters.sort,
+                        direction: filters.direction,
+                        onSort: (column) =>
+                            visit({ sort: column as SortKey, direction: filters.sort === column ? (filters.direction === 'asc' ? 'desc' : 'asc') : 'asc' }),
+                    }}
+                    empty={{
+                        icon: <ScrollText />,
+                        title: hasFilters ? 'Tidak ada entri yang cocok dengan filter' : 'Belum ada entri',
+                    }}
+                    pagination={{
+                        meta: logs,
+                        perPage: filters.per_page,
+                        options: [10, 25, 50],
+                        onPage: (page) => visit({ page }),
+                        onPerPage: (per_page) => visit({ per_page }),
+                    }}
+                />
+            </Card>
 
             <Modal
                 wide
@@ -321,7 +325,7 @@ export default function AuditLogsIndex() {
                 {selected && (
                     <>
                         <DialogBody className="text-sm">
-                            <dl className="grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1">
+                            <dl className="divide-y divide-line overflow-hidden rounded-md border border-line">
                                 {(
                                     [
                                         ['Waktu', selected.at],
@@ -340,15 +344,16 @@ export default function AuditLogsIndex() {
                                         ['Hash', selected.hash],
                                     ] as [string, string][]
                                 ).map(([label, value]) => (
-                                    <div key={label} className="contents">
-                                        <dt className="text-xs text-muted">{label}</dt>
-                                        <dd className="break-all">{value}</dd>
+                                    <div key={label} className="grid grid-cols-[7rem_1fr] sm:grid-cols-[9rem_1fr]">
+                                        <dt className="bg-canvas px-3 py-1.5 text-xs text-muted">{label}</dt>
+                                        <dd className="min-w-0 px-3 py-1.5 break-all">{value}</dd>
                                     </div>
                                 ))}
                             </dl>
 
                             {(selected.old || selected.new) && (
-                                <div className="mt-3 rounded-md border border-line">
+                                <div className="mt-3 overflow-hidden rounded-md border border-line">
+                                    <h3 className="border-b border-line px-3 py-1.5 text-xs font-semibold">Perubahan data</h3>
                                     <DataTable
                                         bare
                                         dense

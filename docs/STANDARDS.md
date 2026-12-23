@@ -78,12 +78,14 @@ Semua UI baru mengikuti pola yang ada; jangan membuat gaya baru per halaman. Acu
 - **Header halaman:** keterangan pendek, tidak mengulang data yang sudah tampil di isi halaman. Tombol di `actions` `PageHeader` berlebar sama: di ponsel mengisi lebar penuh dalam dua kolom sama lebar seperti filter
   (tombol terakhir yang ganjil memenuhi dua kolom), dari `sm` ke atas di kanan dengan lebar sepanjang label terpanjang. Isi `actions` dengan tombolnya langsung (fragment),
   **tanpa `div` pembungkus** **[mesin]**. Semua varian `Button` punya kotak border 1px yang sama (transparan bila tak terlihat), jadi dua tombol bersebelahan sama besar sampai ke piksel.
+- **Header di dalam kartu** (pola baru, sejauh ini di Audit Logs): `Card` berisi `CardHeader page` (judul `h1`, keterangan, tombol halaman) lalu isinya; tabel memakai
+  `DataTable bare` supaya tidak ada kartu di dalam kartu. Contoh: `src/pages/audit-logs.tsx`.
 - **Daftar:** selalu punya keadaan memuat (Skeleton), kosong, dan galat; setiap aksi memberi toast (sonner) sukses/gagal.
 - **Tombol** (ikon atau tidak ditentukan oleh **tempatnya**, bukan selera):
 
   | Tempat | Bentuk | Contoh |
   |---|---|---|
-  | header halaman, toolbar, header kartu, dan baris pengaturan di body kartu | **ikon + label** (ikon kiri) | Tambah, Ekspor CSV, Atur ulang, Atur/Ganti (MFA), Kirim kode |
+  | header halaman, toolbar, header kartu, dan baris pengaturan di body kartu | **ikon + label** (ikon kiri) | Tambah, Ekspor, Atur ulang, Atur/Ganti (MFA), Kirim kode |
   | footer dialog dan footer kartu (`DialogFooter`, `CardFooter`) | **teks saja** **[mesin]** | Batal, Simpan, Hapus, Konfirmasi, Matikan |
   | tombol kirim pada kartu auth tanpa header (login, verifikasi) | **teks saja**, selebar kartu | Masuk, Verifikasi |
   | aksi baris tabel, tombol tutup, paginasi panah | **ikon saja** (`size="icon"`) + `aria-label` + `Tip` | Ubah, Hapus, Tutup |
@@ -92,6 +94,7 @@ Semua UI baru mengikuti pola yang ada; jangan membuat gaya baru per halaman. Acu
 
   Urutan footer: batal paling kiri, konfirmasi paling kanan. Satu tempat tidak boleh bercampur: bila satu footer atau satu toolbar sudah memakai ikon,
   semua tombolnya memakai ikon (kecuali tabel di atas).
+- **Posisi dialog:** di **atas** layar (`top-4`, di desktop `top-12`), bukan di tengah. Sudah bawaan `Modal` dan `ConfirmDialog`; jangan diubah per halaman.
 - **Dialog** punya tiga bagian, seperti kartu: **header** (judul; subjudul satu baris hanya untuk dialog form), **body** (`DialogBody`: isi formulir, atau **pesan konfirmasi**),
   dan **footer** (`DialogFooter`, tombol teks saja). Pesan di `ConfirmDialog` ada di body, bukan di header; jangan menaruh teks panjang di `description` `Modal`. Dialog baca-saja (detail) tidak punya footer: tombol X di header sudah menutupnya, jadi tombol "Tutup" tidak diulang.
   Dialog yang memakai `Modal` wajib memakai `DialogBody` **[mesin]**. Tambah/ubah data: modal kecil (`max-w-sm`) atau form satu halaman; `ConfirmDialog` sebelum menghapus.
@@ -242,7 +245,7 @@ Aturan sisi server (hash, pembatasan percobaan, masa berlaku OTP, rantai hash, p
 dirinci sebagai kontrak di [API.md](API.md). UI hanya menampilkan dan **tidak boleh melemahkannya**:
 
 - **Audit log hanya dibaca:** tidak ada layar, tombol, atau panggilan untuk mengubah atau menghapus entri. UI menyediakan filter, detail
-  sebelum/sesudah, ekspor CSV, dan tombol "Periksa integritas" yang menampilkan hasil verifikasi rantai dari server.
+  sebelum/sesudah, ekspor CSV, dan tombol "Periksa" yang menampilkan hasil verifikasi rantai dari server.
 - **Rahasia tidak pernah tampil atau tersimpan di sisi klien** (kata sandi, kode OTP, kunci TOTP selain saat pengaturan awal, token): tidak di
   URL, `localStorage`, atau log. Kunci TOTP dan kode pemulihan hanya tampil sekali saat MFA diaktifkan.
 - **Masa berlaku kata sandi:** bila server membalas `password_expired`, UI mengarahkan ke `/password-expired` (tiga kolom yang sama dengan Profil,

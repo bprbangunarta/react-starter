@@ -23,7 +23,7 @@ npm run test:e2e:all # juga Firefox dan WebKit (yang dipakai CI); sekali: npx pl
 ```
 
 Masuk dengan **`admin` / `password`**. Untuk mencoba kata sandi kedaluwarsa, masuk dengan **`kadaluarsa` / `password`** (kata sandinya dibuat 45 hari lalu; batasnya 30 hari). Data tiruan (pengguna, audit log, notifikasi, sesi) disimpan di `localStorage` pada kunci
-`starterkit.db.v3`; hapus kunci itu (atau pakai jendela penyamaran) untuk mengulang dari awal. Bila peramban memakai alamat selain
+`starterkit.db.v4`; hapus kunci itu (atau pakai jendela penyamaran) untuk mengulang dari awal. Bila peramban memakai alamat selain
 `localhost`, fitur kriptografi (`crypto.subtle`) butuh HTTPS.
 
 ## Yang sudah ada
@@ -32,7 +32,7 @@ Masuk dengan **`admin` / `password`**. Untuk mencoba kata sandi kedaluwarsa, mas
 |---|---|
 | **Autentikasi** | Login (email atau username), keluar, penjaga halaman, sesi, halaman error layar penuh, penanda koneksi putus/pulih |
 | **MFA** | Aplikasi authenticator (TOTP **sungguhan**: kunci dibuat acak, QR dipindai Google Authenticator, kode divalidasi dengan toleransi ±30 detik), OTP email (kodenya tampil di toast karena tidak ada email), 8 kode pemulihan sekali pakai, batas 5 kode salah, jeda kirim ulang, pengaturan dan pemutusan di Profil, pengingat bila belum aktif |
-| **Audit Logs** | Daftar terbaru dulu (semua kolom berisi data bisa diurutkan) dengan pencarian, filter tanggal/modul/hasil, paginasi, detail sebelum/sesudah, **ekspor CSV**, dan **verifikasi integritas rantai hash** (SHA-256) yang sungguhan. Coba ubah satu entri di `localStorage` lalu tekan "Periksa integritas": rantai terputus dan entri yang diubah terdeteksi |
+| **Audit Logs** | Daftar terbaru dulu (semua kolom berisi data bisa diurutkan) dengan pencarian, filter tanggal/modul/hasil, paginasi, detail sebelum/sesudah, **ekspor CSV**, dan **verifikasi integritas rantai hash** (SHA-256) yang sungguhan. Coba ubah satu entri di `localStorage` lalu tekan "Periksa": rantai terputus dan entri yang diubah terdeteksi |
 | **Isian** | `CurrencyInput` (Rp, format ribuan), `MaskedInput` (telepon, NIK, NPWP), `FilteredInput` (huruf dan karakter terbatas), `InputGroup` (isian + tombol di sampingnya), `ColorInput`, `Textarea` (penghitung di label), `Checkbox`, `Switch`, `RadioGroup`, `Combobox`, `MultiCombobox`, `DatePicker`, `DateRangePicker`, `TimePicker`, `TagInput`, `Slider`, `FileInput`; contoh hidup di `/ui-guideline` |
 | **Unggah berkas** | `FileUploader`: dropzone dengan antrean, dua unggahan serentak, progres per berkas, batalkan, coba lagi; `http.upload` (XHR, progres dan pembatalan) |
 | **Navigasi dan umpan balik** | `Breadcrumb`, `Stepper`, `Progress`, `Accordion`, `Drawer`, `Tabs`, `Dropdown`, `Tooltip`, toast; gerak halus yang mati bila `prefers-reduced-motion` |
@@ -129,7 +129,7 @@ Secara manual:
   `app-layout.tsx`, `login.tsx`, `not-found.tsx` dengan `<img>`. Email dan halaman error memakai kotak huruf sebaris (ubah di `email/` dan
   `scripts/error-pages.ts`).
 - **Nama perusahaan di email:** parameter `company` pada `renderLoginCodeEmail`; di versi Blade lewat `config('app.company')` (bawaan: nama aplikasi).
-- **Kunci demo** `starterkit.db.v3` di `src/mock/db.ts` boleh diganti; ia hilang bersama `src/mock/` saat backend tersambung.
+- **Kunci demo** `starterkit.db.v4` di `src/mock/db.ts` boleh diganti; ia hilang bersama `src/mock/` saat backend tersambung.
 
 ## Praktik terbaik yang sudah diterapkan
 
@@ -266,7 +266,7 @@ Berlisensi MIT ([LICENSE](LICENSE)). `private: true` di `package.json` hanya men
 |---|---|
 | Layar kosong sebentar saat pertama dibuka | Server tiruan membuat 160 entri audit log berantai hash sekali saja (sekitar satu detik) |
 | "crypto.subtle undefined" | Dibuka lewat `http://` selain `localhost`; pakai HTTPS atau `localhost` |
-| Ingin mengulang dari awal | Hapus kunci `starterkit.db.v3` di `localStorage` |
+| Ingin mengulang dari awal | Hapus kunci `starterkit.db.v4` di `localStorage` |
 | Kode authenticator ditolak | Jam perangkat harus akurat; kode berlaku 30 detik dengan toleransi ±1 langkah |
 | Kode OTP email tidak datang | Tidak ada email sungguhan; kodenya tampil di toast "demo: ......" |
 | `npm run build` gagal di `standards` | Baca baris yang dilaporkan; aturannya dijelaskan di docs/STANDARDS.md |
