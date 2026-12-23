@@ -11,6 +11,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - UI Guideline: tombol contoh toast di bagian bawah layar.
 - Aturan baru: baris di card form selalu penuh selebar wadahnya; contoh isian di UI Guideline disesuaikan.
 - UI Guideline, kartu Isian: tiap kelompok diberi pita judul selebar kartu.
+- Dua ilustrasi baru, `empty` dan `maintenance` (total lima); teks versi di sidebar rata tengah.
 - Top bar: garis pemisah antara lonceng notifikasi dan menu akun. Sidebar: versi aplikasi di bagian bawah, di bawah garis.
 - Dialog diperlebar: bawaan 540px (dari 360px), `wide` 720px, konfirmasi 450px.
 - Dialog (`Modal` dan `ConfirmDialog`) muncul di bagian atas layar, tidak lagi di tengah.

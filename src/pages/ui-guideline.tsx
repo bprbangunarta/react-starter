@@ -432,7 +432,7 @@ export default function UiGuideline() {
 
                     <Section
                         title="Ilustrasi"
-                        description="Dipakai di layar masuk, verifikasi, dan kata sandi kedaluwarsa (AuthLayout). Warnanya token tema (ikut berubah saat rebranding). Hiasan saja: teks di sebelahnya yang menyampaikan isinya. Halaman error tidak memakai ilustrasi; lihat Layar status di bawah."
+                        description="login, verify, dan password-expired dipakai di layar masuk (AuthLayout); empty untuk data kosong dan maintenance untuk pemeliharaan, siap dipakai. Warnanya token tema (ikut berubah saat rebranding). Hiasan saja: teks di sebelahnya yang menyampaikan isinya. Halaman error tidak memakai ilustrasi; lihat Layar status di bawah."
                     >
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                             {(Object.keys(ILLUSTRATIONS) as IllustrationName[]).map((name) => (

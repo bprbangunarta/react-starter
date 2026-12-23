@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * Illustrations for the sign-in screens (sign-in, second factor, expired password): flat shapes in theme colours.
+ * Illustrations for the sign-in screens (sign-in, second factor, expired password) and for empty or maintenance states: flat theme-colour shapes.
  * Colours are the CSS variables from index.css, so a rebrand recolours them. They are decorative and hidden from screen readers.
  * Error pages use no illustration; they use StatusScreen.
  */
@@ -106,10 +106,53 @@ const PasswordExpired = () => (
     </Stage>
 );
 
+const Empty = () => (
+    <Stage>
+        <path d="M58 62h42l10 12h62a9 9 0 0 1 9 9v57a9 9 0 0 1-9 9H58a9 9 0 0 1-9-9V71a9 9 0 0 1 9-9z" fill={C.primary} />
+        <rect x="64" y="66" width="80" height="52" rx="6" fill={C.surface} stroke={C.line} strokeWidth="3" transform="rotate(-6 104 92)" />
+        <path d="M45 92h132a8 8 0 0 1 8 9l-7 42a8 8 0 0 1-8 6H56a8 8 0 0 1-8-7l-10-41a7 7 0 0 1 7-9z" fill={C.surface} stroke={C.line} strokeWidth="3" />
+        <rect x="92" y="114" width="40" height="6" rx="3" fill={C.line} />
+        <rect x="100" y="126" width="24" height="6" rx="3" fill={C.soft} />
+        <g className="ill-pulse">
+            <circle cx="172" cy="58" r="21" fill={C.surface} stroke={C.ink} strokeWidth="5" />
+            <path d="M188 74l15 15" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+            <path d="M163 58h18" stroke={C.muted} strokeWidth="4" strokeLinecap="round" />
+        </g>
+    </Stage>
+);
+
+/** Teeth of a gear around (cx, cy), as strokes so their colour stays a token. */
+const teeth = (cx: number, cy: number, radius: number, width: number, colour: string) =>
+    [0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+        <rect key={angle} x={cx - width / 2} y={cy - radius} width={width} height={width} rx="3" fill={colour} transform={`rotate(${angle} ${cx} ${cy})`} />
+    ));
+
+const Maintenance = () => (
+    <Stage>
+        <g className="ill-spin" style={{ transformOrigin: '102px 82px' }}>
+            {teeth(102, 82, 46, 15, C.primary)}
+            <circle cx="102" cy="82" r="34" fill={C.primary} />
+            <circle cx="102" cy="82" r="14" fill={C.surface} />
+        </g>
+        <g className="ill-spin-fast" style={{ transformOrigin: '163px 56px' }}>
+            {teeth(163, 56, 26, 10, C.muted)}
+            <circle cx="163" cy="56" r="19" fill={C.muted} />
+            <circle cx="163" cy="56" r="7" fill={C.surface} />
+        </g>
+        <path d="M160 104l24 46h-48z" fill={C.warning} stroke={C.warning} strokeWidth="6" strokeLinejoin="round" />
+        <path d="M150 124h20M144 137h32" stroke={C.surface} strokeWidth="6" />
+        <rect x="128" y="150" width="64" height="8" rx="4" fill={C.ink} />
+        <rect x="46" y="138" width="66" height="14" rx="4" fill={C.surface} stroke={C.line} strokeWidth="3" />
+        <path d="M58 140l-8 10M76 140l-8 10M94 140l-8 10" stroke={C.warning} strokeWidth="5" />
+    </Stage>
+);
+
 export const ILLUSTRATIONS = {
     login: Login,
     verify: Verify,
     'password-expired': PasswordExpired,
+    empty: Empty,
+    maintenance: Maintenance,
 } as const;
 
 export type IllustrationName = keyof typeof ILLUSTRATIONS;

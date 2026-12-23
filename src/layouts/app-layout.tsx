@@ -103,7 +103,7 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
 }
 
 function Version() {
-    return <p className="shrink-0 border-t border-line px-4 py-2 text-2xs text-muted">Versi {__APP_VERSION__}</p>;
+    return <p className="shrink-0 border-t border-line px-4 py-2 text-center text-2xs text-muted">Versi {__APP_VERSION__}</p>;
 }
 
 /** Frame of every signed-in page: sidebar, top bar (notifications, account menu), two-factor reminder. */
