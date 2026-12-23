@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
-import { BrandMark } from '@/components/brand-mark';
 import { Illustration } from '@/components/illustrations';
 import type { IllustrationName } from '@/components/illustrations';
 import { NetworkStatus } from '@/components/network-status';
+import { APP_NAME } from '@/lib/brand';
+import { useTheme } from '@/lib/theme';
 import { useTitle } from '@/lib/title';
 
 /**
@@ -24,13 +25,14 @@ export function AuthLayout({
     children: ReactNode;
 }) {
     useTitle(pageTitle ?? title);
+    const { resolved } = useTheme();
 
     return (
         <div className="flex min-h-dvh flex-col bg-primary-soft lg:grid lg:grid-cols-2">
             <NetworkStatus />
             <aside className="flex flex-col items-center pb-10 lg:justify-between lg:px-12 lg:py-10">
-                <header className="flex h-14 w-full items-center justify-center bg-canvas shadow-sm lg:h-auto lg:justify-start lg:bg-transparent lg:shadow-none">
-                    <BrandMark />
+                <header className="flex h-14 w-full items-center justify-center bg-canvas shadow-sm lg:h-auto lg:bg-transparent lg:shadow-none">
+                    <img src={resolved === 'dark' ? '/brand/logo-dark.png' : '/brand/logo.png'} alt={APP_NAME} className="h-12 w-auto lg:h-14" />
                 </header>
                 <Illustration name={illustration} className="mt-6 w-48 sm:w-60 lg:mt-0 lg:w-full lg:max-w-md" />
                 <p className="hidden max-w-sm text-center text-sm text-muted lg:block">Dasbor admin internal. Semua aktivitas tercatat di audit log.</p>

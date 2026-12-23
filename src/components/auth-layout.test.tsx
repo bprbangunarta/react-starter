@@ -12,7 +12,7 @@ describe('AuthLayout', () => {
 
         expect(screen.getByRole('heading', { level: 1, name: 'Masuk' })).toBeInTheDocument();
         expect(screen.getByText('Gunakan akun Anda.')).toBeInTheDocument();
-        expect(screen.getByText('Starter Kit')).toBeInTheDocument();
+        expect(screen.getByRole('img', { name: 'Starter Kit' })).toHaveAttribute('src', '/brand/logo.png');
         expect(screen.getByRole('button', { name: 'Kirim' })).toBeInTheDocument();
     });
 

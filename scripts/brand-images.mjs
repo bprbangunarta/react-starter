@@ -17,14 +17,17 @@ const color = /#[0-9a-fA-F]{6}/.exec(readFileSync(path('public/favicon.svg'), 'u
 const mark = (size) =>
     `<div style="width:${size}px;height:${size}px;border-radius:${size * 0.22}px;background:${color};color:#fff;display:flex;align-items:center;justify-content:center;font-size:${size * 0.56}px;font-weight:700;flex:none">${initial}</div>`;
 
+const logo = (file, ink) => ({
+    file,
+    width: 800,
+    height: 200,
+    transparent: true,
+    body: `<div style="display:flex;align-items:center;justify-content:center;gap:32px;width:100%;height:100%">${mark(144)}<div style="font-size:84px;font-weight:700;color:${ink};white-space:nowrap">${name}</div></div>`,
+});
+
 const images = [
-    {
-        file: 'logo.png',
-        width: 800,
-        height: 200,
-        transparent: true,
-        body: `<div style="display:flex;align-items:center;justify-content:center;gap:32px;width:100%;height:100%">${mark(144)}<div style="font-size:84px;font-weight:700;color:#1b1f2a;white-space:nowrap">${name}</div></div>`,
-    },
+    logo('logo.png', '#1b1f2a'),
+    logo('logo-dark.png', '#f1f3f7'),
     {
         file: 'favicon.png',
         width: 512,

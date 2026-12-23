@@ -22,7 +22,11 @@ export default function Login() {
     }
 
     return (
-        <AuthLayout title="Masuk" description="Gunakan email atau username dan kata sandi yang terdaftar." illustration="login">
+        <AuthLayout
+            title="Masuk"
+            description="Silakan masuk menggunakan akun Anda dengan email atau username dan kata sandi yang telah terdaftar."
+            illustration="login"
+        >
             <Card className="p-4">
                 <form
                     className="flex flex-col gap-3"

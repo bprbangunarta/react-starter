@@ -1,4 +1,4 @@
-import { Activity, ImageUp, RefreshCw, RotateCcw } from 'lucide-react';
+import { Activity, ImageUp, Info, RefreshCw, RotateCcw } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Badge, Card, CardBody, CardFooter, CardHeader, ErrorState, PageCard, Skeleton } from '@/components/ui/misc';
 import type { BadgeTone } from '@/components/ui/misc';
 import { Textarea } from '@/components/ui/textarea';
+import { Tip } from '@/components/ui/tooltip';
 import { useForm } from '@/lib/form';
 import { http, HttpError } from '@/lib/http';
 import { useResource } from '@/lib/resource';
@@ -124,14 +125,25 @@ function ImageSlot({ kind, label, accept, fallback, help, src, onChanged }: (typ
     return (
         <div className="flex min-w-0 flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-medium">{label}</p>
+                <div className="flex items-center gap-1">
+                    <p className="text-sm font-medium">{label}</p>
+                    <Tip label={help}>
+                        <button
+                            type="button"
+                            aria-label={`Keterangan ${label.toLowerCase()}`}
+                            className="flex size-4 cursor-help items-center justify-center rounded-full text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none [&_svg]:size-3.5"
+                        >
+                            <Info />
+                        </button>
+                    </Tip>
+                </div>
                 <Badge tone={src ? 'info' : 'neutral'}>{src ? 'Diganti' : 'Bawaan'}</Badge>
             </div>
             <div className="flex h-28 items-center justify-center overflow-hidden rounded-md border border-line bg-canvas p-3">
                 <img src={src ?? fallback} alt={`${label} saat ini`} className="max-h-full max-w-full object-contain" />
             </div>
-            <p className="flex-1 text-xs text-muted">{help}</p>
-            <div className="flex items-center gap-2">
+            {/* One button fills the width; with "Pulihkan" beside it the two share it equally. */}
+            <div className={src ? 'grid grid-cols-2 gap-2' : 'grid gap-2'}>
                 <input
                     ref={input}
                     type="file"
@@ -141,11 +153,11 @@ function ImageSlot({ kind, label, accept, fallback, help, src, onChanged }: (typ
                     tabIndex={-1}
                     onChange={(e) => upload(e.target.files?.[0])}
                 />
-                <Button size="sm" variant="outline" loading={busy} onClick={() => input.current?.click()}>
+                <Button variant="outline" loading={busy} onClick={() => input.current?.click()}>
                     <ImageUp /> Ganti
                 </Button>
                 {src && (
-                    <Button size="sm" variant="outline" disabled={busy} onClick={() => void run(() => http.delete(`/settings/images/${kind}`))}>
+                    <Button variant="outline" disabled={busy} onClick={() => void run(() => http.delete(`/settings/images/${kind}`))}>
                         <RotateCcw /> Pulihkan
                     </Button>
                 )}

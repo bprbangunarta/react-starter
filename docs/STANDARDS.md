@@ -108,6 +108,8 @@ Semua UI baru mengikuti pola yang ada; jangan membuat gaya baru per halaman. Acu
   tidak membatasi isian dengan `max-w-*`. Bila jumlah isian tidak pas dengan jumlah kolom, lebarkan salah satu (`sm:col-span-2`, `lg:col-span-2`) sampai barisnya
   penuh dan rapi. Kolom yang dilebarkan ikut permintaan; bila tidak ada, dipilih dari isinya (yang paling panjang: nama, alamat, nominal, NPWP, pilihan ganda, tag,
   catatan; kode, jam, dan angka kecil tetap sempit). Contoh: `src/pages/ui-guideline/inputs.tsx`.
+- **Blok unggah gambar** sama seperti isian: keterangan (format, batas, ukuran) lewat tooltip ikon info di samping judulnya, bukan teks di bawah pratinjau; tombolnya
+  selebar kolom (dua tombol berbagi sama lebar).
 - **Tanpa keterangan di bawah isian:** di bawah isian hanya galat validasi yang tampil. Keterangan isian diberikan sebagai `hint` `Field`: tampil sebagai tooltip pada
   ikon info di samping label dan dibaca pembaca layar sebagai deskripsi isian. Hint pendek: untuk satu hal yang tidak terlihat dari label (format, batas, akibat
   pilihan); yang lebih panjang masuk ke deskripsi kartu atau halaman. `Textarea` tidak punya hint sendiri dan tidak ada apa pun di bawahnya: penghitung huruf (`0/200`) tampil `Field` di kanan label, supaya jarak ke komponen di bawahnya tetap; baris sakelar dan
