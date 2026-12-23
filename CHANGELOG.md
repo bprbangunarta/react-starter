@@ -2,7 +2,9 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
-## [Belum dirilis]
+## [1.3.0] - 2026-12-23
+
+Pengaturan berlaku di seluruh aplikasi, dan menu Pengguna dengan peran.
 
 ### Diubah
 
