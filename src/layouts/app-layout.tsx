@@ -24,8 +24,12 @@ import { cn } from '@/lib/utils';
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
     return (
         <Link to="/" onClick={onNavigate} className="flex items-center gap-2 text-sm font-semibold">
-            <span className="flex size-6 items-center justify-center rounded bg-primary text-xs font-bold text-on-primary">{APP_INITIAL}</span>
-            {APP_NAME}
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-on-primary">{APP_INITIAL}</span>
+            {/* Two lines of 1rem each: together as tall as the logo. */}
+            <span className="flex min-w-0 flex-col">
+                <span className="truncate leading-4">{APP_NAME}</span>
+                <span className="text-2xs leading-4 font-normal text-muted">Versi {__APP_VERSION__}</span>
+            </span>
         </Link>
     );
 }
@@ -102,10 +106,6 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
     );
 }
 
-function Version() {
-    return <p className="shrink-0 border-t border-line px-4 py-2 text-center text-2xs text-muted">Versi {__APP_VERSION__}</p>;
-}
-
 /** Frame of every signed-in page: sidebar, top bar (notifications, account menu), two-factor reminder. */
 export default function AppLayout() {
     const { me, signOut } = useSession();
@@ -141,7 +141,6 @@ export default function AppLayout() {
                         <Brand />
                     </div>
                     <Sidebar onNavigate={() => undefined} />
-                    <Version />
                 </aside>
 
                 <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -162,7 +161,6 @@ export default function AppLayout() {
                                 </Dialog.Close>
                             </div>
                             <Sidebar onNavigate={() => setMobileOpen(false)} />
-                            <Version />
                         </Dialog.Content>
                     </Dialog.Portal>
                 </Dialog.Root>
